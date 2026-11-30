@@ -43,7 +43,7 @@ Allowed primary lifecycle values are `scheduled`, `registration-open`, `complete
 
 ## Rendering and canonical behavior
 
-`src/pages/events/[eventType]/[slug].astro` generates every annual instance from the event data. It also generates the canonical tag, breadcrumbs, Event structured data, program/archive links, gallery, and support panel. The landing pages and `/events/archive/` read the same records, avoiding hand-maintained duplicate cards.
+`src/pages/events/[eventType]/[slug].astro` generates every annual instance from the event data. It also generates the canonical tag, breadcrumbs, Event structured data, program/archive links, gallery, and support panel. Event structured data is published only when the record has both a `startDate` and a venue (`venueName` or `venueAddress`), the two fields Google requires; a record missing either renders as a plain page with no Event schema until the verified fact is added. `scripts/test-event-schema.mjs` enforces this. The landing pages and `/events/archive/` read the same records, avoiding hand-maintained duplicate cards.
 
 Pages that feature events read them from the data too:
 - `upcomingEvents` is `scheduled` and `registration-open` records, soonest `startDate` first.
