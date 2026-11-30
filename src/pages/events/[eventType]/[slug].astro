@@ -43,6 +43,8 @@ const eventInductees = event.inductees
 const eventTypeLabel = eventTypeLabels[event.eventType];
 const eventTypePath = eventTypePaths[event.eventType];
 const isBanquet2027 = event.id === 'banquet-2027';
+// Upcoming events have no archive materials yet, so they skip the archive note.
+const upcomingEvent = event.status === 'scheduled' || event.status === 'registration-open';
 const online = eventRegistration(event);
 const registrationUrl = event.registration?.url;
 const registrationOpen = event.registration?.status === 'open' && Boolean(registrationUrl);
@@ -247,6 +249,7 @@ const galleryHeading = event.eventType === 'golf'
               </dl>
               <div class="button-row">
                 {event.registration?.status === 'open' && event.registration.url && <a class="button" href={event.registration.url} {...registrationLinkAttrs(event.registration.url)} {...trackingAttrs(registerClickEvent(event), { event_name: event.title, destination_url: event.registration.url })}>Register</a>}
+                {event.status === 'scheduled' && event.registration?.status === 'not-open' && event.registration.url && <a class="button" href={event.registration.url}>Entry fees and sponsorships</a>}
                 {galleryImages.length > 0 && <a class="button" href="#gallery">View the photographs</a>}
                 <a class="button button-secondary" href={eventTypePath}>Explore the {event.eventType === 'golf' ? 'golf' : 'banquet'} program</a>
               </div>
@@ -286,7 +289,7 @@ const galleryHeading = event.eventType === 'golf'
           </div>
         )}
 
-        {!isBanquet2027 && !galleryImages.length && event.gallery?.status !== 'published' && (
+        {!isBanquet2027 && !upcomingEvent && !galleryImages.length && event.gallery?.status !== 'published' && (
           <section class="archive-note" aria-labelledby="archive-note-heading">
             <p class="kicker">Historical record</p>
             <h2 id="archive-note-heading">Archive materials</h2>

@@ -43,6 +43,26 @@ Zeffy uses its own Stripe Connect account; it does not use JRHOF's old Stripe ac
 3. In a pull request to `main`, set the banquet's `status: 'registration-open'` and `registration.status: 'open'` in `src/data/events.ts`. Run `npm run verify`; the banquet test checks the open state.
 4. After deploy, check that the register page loads the form and the Register buttons appear. In GTM Preview, step into the form far enough to see `begin_checkout` fire, then stop before paying ([ANALYTICS.md](../ANALYTICS.md)).
 
+## Golf registration (2027)
+
+The Umpire’s Cup V event page (`/events/golf/2027-umpires-cup-v/`) is the save-the-date page. Its register page (`/events/golf/2027-umpires-cup-v/register/`, noindex) shows the entry fees, sponsorships, inclusions and awards from `src/data/golf.ts` and an "opens soon" placeholder where the form will go. `public/_headers` already grants Zeffy the payment permission on that path.
+
+### The planned Zeffy form
+
+Built by a board member in the JRHOF Zeffy account (a Zeffy ticketing campaign). Facts are from the board’s draft golf registration form (November 28, 2026).
+
+- **Campaign**: The Umpire’s Cup V, Saturday, June 26, 2027, 8 a.m. (Mountain), Applewood Golf Club, 14001 W. 32nd Ave., Golden, CO 80401. Hosts: Joe and Barb Rossi.
+- **Description**: what golfers get (goodie bag, breakfast burrito, coffee and juice, range balls, sit-down luncheon, raffle items, silent auction items); the formats (all-men’s and mixed couples’ foursomes); the awards (top scores in each format, men’s and ladies’ long drive, closest to the pin).
+- **Tickets** (names and prices must match `src/data/golf.ts`): Single golfer $130; Twosome $260; Team $520; Hole sponsor $500 (includes 4 golfers); Event sponsor $2,000 (includes 4 golfers and a tee box sign).
+- **Per golfer**: name, email and cell phone, the fields on the board’s paper form. Every golfer an entry covers needs a name.
+- **Sponsors**: the name to show on the sponsor’s sign.
+- **Still to decide before building**: sales close date and field size; how many golfers a Team covers; refund policy; whether hole sponsors also get a sign; whether paper forms and checks still go by mail, and to which address.
+
+### Opening golf registration
+
+1. Build and test the Zeffy form (a small real order, refunded; Zeffy has no test mode).
+2. In a pull request: add the form to `src/config/zeffy.ts` as `golf2027` (`kind: 'ticketing'` and its slug), and in `src/data/events.ts` set the golf-2027 `status: 'registration-open'` and `registration.status: 'open'`, removing the "opens soon" note. The register page then embeds the form and the event page shows a Register button that sends `golf_register_click`. Run `npm run verify`; `scripts/test-golf-2027.mjs` checks both states.
+
 ## Changing the campaign
 
 Anything that the site also displays changes in both places, code first: prices, early-bird date, meals, guest limit, close date, venue name.
