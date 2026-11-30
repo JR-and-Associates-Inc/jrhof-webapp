@@ -103,6 +103,10 @@ if (online?.priceApproved && registrationOpen && registrationUrl) {
   ] : regularOffer;
 }
 if (event.sponsors.length) eventSchema.sponsor = event.sponsors.map((sponsor) => ({ '@type': 'Organization', name: sponsor.name, ...(sponsor.url ? { url: sponsor.url } : {}) }));
+// Google requires startDate and location on Event markup, so an event whose
+// date or venue is not yet recorded publishes no Event schema at all; the page
+// stays a plain WebPage until the verified fact is added to events.ts.
+const hasEventSchema = Boolean(eventSchema.startDate && eventSchema.location);
 // Lead photograph for past-event pages: the event's hero image, else its gallery cover.
 const cover = galleryCover(event);
 const overviewPhoto = event.heroImage
@@ -129,8 +133,8 @@ const galleryHeading = event.eventType === 'golf'
     { name: eventTypeLabel, path: eventTypePath },
     { name: event.shortTitle, path: event.canonicalPath },
   ]}
-  structuredData={[eventSchema]}
-  mainEntityId={eventId}
+  structuredData={hasEventSchema ? [eventSchema] : []}
+  mainEntityId={hasEventSchema ? eventId : undefined}
   bodyClass={isBanquet2027 ? 'banquet-event-body' : undefined}
 >
   <div class:list={['page-shell', { 'banquet-2027-page': isBanquet2027 }]}>

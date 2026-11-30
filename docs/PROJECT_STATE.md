@@ -32,7 +32,7 @@ Only the JR&A Cloudflare account (`0cd62d96…`) builds and serves JRHOF. TJ dis
 - **Emblem**: header, footer and site icons use the vector diamond emblem from the brand kit (`public/images/jrhof-emblem.svg`).
 - **Privacy and terms**: updated for Zeffy registration, donations and the email news sign-up (data collected, venue meal sharing, measurement, Zeffy's optional contribution and terms; Stripe named only for monthly gifts that began there), and for Clarity loading through GTM with Zeffy forms masked.
 - **Measurement**: GTM `GTM-WGDF4SBN` is the only Google loader. `src/lib/zeffyTracking.ts` turns Zeffy's embed messages into `begin_checkout`, `registration_complete`, `donation_complete` and `newsletter_signup` (no amount; `_test` names off jrhof.org). See [ANALYTICS.md](ANALYTICS.md).
-- Golf: no registration until the 2027 tournament is set up in Zeffy; past golf pages say the tournament has ended. Golf dates: Umpire's Cup II was Saturday, June 29, 2024; Umpire's Cup III was Saturday, June 28, 2025. The 2024 and 2025 banquet dates are still unrecorded.
+- Golf: no registration until the 2027 tournament is set up in Zeffy; past golf pages say the tournament has ended. Golf dates: Umpire's Cup II was Saturday, June 29, 2024; Umpire's Cup III was Saturday, June 28, 2025. The 2024 and 2025 banquet dates are still unrecorded. Pages without both a date and a venue publish no Event structured data (Google requires both): the 2024 and 2025 banquets (no date or venue recorded) and Umpire's Cup II and III (no venue recorded). Adding the verified facts to `src/data/events.ts` brings their Event schema back.
 
 ## Banquet registration launch
 
