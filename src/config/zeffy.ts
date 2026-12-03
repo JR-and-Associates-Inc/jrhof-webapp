@@ -19,6 +19,16 @@ export const zeffyForms = {
     slug: '2027-hall-of-fame-induction-banquet',
     title: '2027 Hall of Fame Induction Banquet registration',
   },
+  golf2027: {
+    kind: 'ticketing',
+    slug: 'the-umpires-cup-v-golf-tournament',
+    title: 'The Umpire’s Cup V golf tournament registration',
+  },
+  golfMulligans2027: {
+    kind: 'ticketing',
+    slug: 'umpires-cup-v-mulligans',
+    title: 'The Umpire’s Cup V mulligans and raffle tickets',
+  },
   donation: {
     kind: 'donation-form',
     slug: 'help-preserve-colorados-umpiring-legacy',
