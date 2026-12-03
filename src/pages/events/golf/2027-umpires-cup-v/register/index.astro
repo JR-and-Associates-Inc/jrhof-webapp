@@ -56,7 +56,7 @@ const sponsorships = [
     {registrationOpen && (
       <ol class="register-steps" aria-label="How registration works">
         <li><span aria-hidden="true">1</span><div><strong>Pick your entry</strong><small>Single, twosome, foursome or a sponsorship</small></div></li>
-        <li><span aria-hidden="true">2</span><div><strong>Add mulligans and raffle tickets</strong><small>Picked up at check-in</small></div></li>
+        <li><span aria-hidden="true">2</span><div><strong>Add mulligans and raffle tickets</strong><small>Mulligans go with your name; raffle tickets at check-in</small></div></li>
         <li><span aria-hidden="true">3</span><div><strong>Pay securely</strong><small>Receipt and e-tickets by email</small></div></li>
       </ol>
     )}
@@ -115,7 +115,7 @@ const sponsorships = [
             <div><dt>Mulligans<small>Pack of 6</small></dt><dd>$10</dd></div>
             <div><dt>Raffle tickets<small>Pack of 10</small></dt><dd>$20</dd></div>
           </dl>
-          <p>Add them when you register, or buy them on their own any time before you tee off. Pick them up at the check-in table.</p>
+          <p>Add them when you register, or buy them on their own any time before you tee off. Mulligans are tied to your name, so there’s nothing to pick up; collect raffle tickets at the check-in table.</p>
           {registrationOpen && <a class="text-link" href={mulligansUrl} target="_blank" rel="noopener noreferrer" {...trackingAttrs('external_partner_click', { partner: 'Zeffy', link_context: 'golf_2027_mulligans', destination_url: mulligansUrl })}>Buy mulligans or raffle tickets on their own <span aria-hidden="true">→</span></a>}
         </section>
 
