@@ -40,7 +40,7 @@ const sponsorships = [
 >
   <div class="page-shell register-shell">
     <header class="register-hero">
-      {event.heroImage && <img src={event.heroImage} alt="" width="1600" height="900" fetchpriority="high" decoding="async" />}
+      {event.heroImage && <img src={event.heroImage} alt={event.heroImageAlt ?? ''} width="1600" height="900" fetchpriority="high" decoding="async" />}
       <div class="register-hero-shade" aria-hidden="true"></div>
       <div class="register-hero-content">
         <p class="register-overline">Golf registration</p>

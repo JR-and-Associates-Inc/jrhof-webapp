@@ -69,6 +69,13 @@ export interface EventRecord {
   description: string;
   recap?: string;
   heroImage?: string;
+  /** Alt text for heroImage where the photo shows something specific. */
+  heroImageAlt?: string;
+  /**
+   * Ticket prices for events without a registrations.ts entry (golf). Published
+   * as schema.org Offers while registration is open; must match the Zeffy campaign.
+   */
+  offers?: { name: string; priceCents: number }[];
   flyer?: EventDocument;
   program?: EventDocument;
   registration?: EventRegistration;
@@ -165,6 +172,14 @@ export const events: EventRecord[] = [
     recap: 'Single golfer $130, twosome $260, foursome $520. Hole sponsorships ($500) and event sponsorships ($2,000) each include four golfers. Add mulligans and raffle tickets when you register.',
     // Joe Rossi teeing off at The Umpire’s Cup III (2025 gallery photo 89).
     heroImage: 'https://media.jrhof.org/events/golf/2025/umpires-cup-iii/v1/web/2025-umpires-cup-iii-089.webp',
+    heroImageAlt: 'Joe Rossi tees off at The Umpire’s Cup III in 2025',
+    offers: [
+      { name: 'Single golfer', priceCents: 13000 },
+      { name: 'Twosome', priceCents: 26000 },
+      { name: 'Foursome', priceCents: 52000 },
+      { name: 'Hole sponsor (four golfers)', priceCents: 50000 },
+      { name: 'Event sponsor (four golfers and a tee box sign)', priceCents: 200000 },
+    ],
     registration: {
       status: 'open',
       url: '/events/golf/2027-umpires-cup-v/register/',
