@@ -27,7 +27,7 @@ export const zeffyForms = {
   golfMulligans2027: {
     kind: 'ticketing',
     slug: 'umpires-cup-v-mulligans',
-    title: 'The Umpire’s Cup V mulligans',
+    title: 'The Umpire’s Cup V mulligans and raffle tickets',
   },
   donation: {
     kind: 'donation-form',

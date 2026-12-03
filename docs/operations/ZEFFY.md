@@ -45,11 +45,11 @@ Zeffy uses its own Stripe Connect account; it does not use JRHOF's old Stripe ac
 
 ## Golf: The Umpire's Cup V (2027)
 
-- Campaign `the-umpires-cup-v-golf-tournament` (config key `golf2027`): Single golfer $130, Twosome $260, Team $520, Hole sponsor $500, Event sponsor $2,000. Buyer question: the sponsor's sign name. Add-on: 6 Mulligans $10 (up to 10 per order), with add-on coupons on the e-ticket so check-in can see them. Banner and e-ticket image: Joe Rossi teeing off (2025 gallery photo 89).
-- Mulligan shop `umpires-cup-v-mulligans` (config key `golfMulligans2027`): the same $10 pack sold on its own, for QR codes on carts, the check-in table and emails. It is a full Zeffy page, linked only from the register page, never from an ad landing page.
-- No raffle tickets. Colorado's Secretary of State licenses raffles only for nonprofits that have existed five years; JR and Associates, Inc. was incorporated in November 2024. Add a raffle only after an attorney confirms eligibility and a bingo-raffle license is issued.
+- Campaign `the-umpires-cup-v-golf-tournament` (config key `golf2027`): Single golfer $130, Twosome $260, Team $520, Hole sponsor $500, Event sponsor $2,000. Buyer question: the sponsor's sign name. Add-ons: 6 Mulligans $10 and 10 Raffle tickets $20 (up to 10 of each per order), with add-on coupons on the e-ticket so check-in can see them. Banner and e-ticket image: Joe Rossi teeing off (2025 gallery photo 89).
+- Shop `umpires-cup-v-mulligans` (config key `golfMulligans2027`, titled "Umpire's Cup V Mulligans & Raffle Tickets"): the same packs sold on their own, for QR codes on carts, the check-in table and emails. It is a full Zeffy page, linked only from the register page, never from an ad landing page.
+- Raffle: TJ chose to keep raffle tickets (December 3, 2026). Colorado's Secretary of State licenses raffles only for nonprofits that have existed five years, and JR and Associates, Inc. was incorporated in November 2024, so an attorney should confirm eligibility and licensing before the drawing.
 - Both forms report form visits to GA4 (`G-VYQQ5E7ZHM`) through Zeffy's own Google Analytics setting; conversions still come from the embed messages ([ANALYTICS.md](../ANALYTICS.md)).
-- Opening golf registration: publish the campaign in Zeffy, confirm its slug matches `golf2027`, then set the golf event's `status: 'registration-open'` and `registration.status: 'open'` (and its open-state note) in `src/data/events.ts`.
+- Registration opened December 3, 2026. To close it after the tournament, set the golf event's status to `completed` and `registration.status: 'closed'` with the "has ended" note used by past tournaments.
 
 ## Changing the campaign
 

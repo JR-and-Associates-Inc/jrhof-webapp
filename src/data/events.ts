@@ -146,9 +146,8 @@ export const events: EventRecord[] = [
     title: '2027 Joe Rossi Umpires Hall of Fame Presents – The Umpire’s Cup V',
     shortTitle: 'The Umpire’s Cup V',
     subtitle: 'The Hall of Fame’s annual summer golf fundraiser',
-    // Launch: set this to 'registration-open' and registration.status to 'open'
-    // once the Zeffy golf campaign is published (docs/operations/ZEFFY.md).
-    status: 'scheduled',
+    // Registration opened December 3, 2026, when the Zeffy campaign was published.
+    status: 'registration-open',
     startDate: '2027-06-26T08:00:00-06:00',
     endDate: '2027-06-26T15:00:00-06:00',
     displayDate: 'Saturday, June 26, 2027 · 8 a.m.–3 p.m.',
@@ -163,13 +162,13 @@ export const events: EventRecord[] = [
     },
     location: 'Golden, Colorado',
     description: 'Join hosts Joe and Barb Rossi for The Umpire’s Cup V at Applewood Golf Club in Golden, in support of the Joe Rossi Umpires Hall of Fame.',
-    recap: 'Single golfer $130, twosome $260, foursome $520. Hole sponsorships ($500) and event sponsorships ($2,000) each include four golfers. Add mulligans when you register.',
+    recap: 'Single golfer $130, twosome $260, foursome $520. Hole sponsorships ($500) and event sponsorships ($2,000) each include four golfers. Add mulligans and raffle tickets when you register.',
     // Joe Rossi teeing off at The Umpire’s Cup III (2025 gallery photo 89).
     heroImage: 'https://media.jrhof.org/events/golf/2025/umpires-cup-iii/v1/web/2025-umpires-cup-iii-089.webp',
     registration: {
-      status: 'not-open',
+      status: 'open',
       url: '/events/golf/2027-umpires-cup-v/register/',
-      note: 'Golf registration opens soon.',
+      note: 'Registration is open. Add mulligans and raffle tickets when you register.',
     },
     gallery: { status: 'unavailable' },
     sponsors: [],
