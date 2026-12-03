@@ -1,0 +1,189 @@
+---
+// Zeffy registration page for The Umpire's Cup V (2027 golf). noindex and
+// excluded from the sitemap. Until registration opens (src/data/events.ts) it
+// shows an "opens soon" notice instead of the Zeffy form. Prices shown here must
+// match the Zeffy campaign (docs/operations/ZEFFY.md).
+import BaseLayout from '../../../../../components/BaseLayout.astro';
+import ZeffyEmbed from '../../../../../components/ZeffyEmbed.astro';
+import { site, trackingAttrs } from '../../../../../config/site';
+import { zeffyForms, zeffyHostedUrl } from '../../../../../config/zeffy';
+import { eventTypeLabels, eventTypePaths, getEvent } from '../../../../../data/events';
+
+const event = getEvent('golf-2027');
+const registerPath = event.registration?.url ?? `${event.canonicalPath}register/`;
+const registrationOpen = event.registration?.status === 'open';
+const contactHref = `mailto:${site.contactEmail}`;
+const hostedCheckout = zeffyHostedUrl(zeffyForms.golf2027);
+const mulligansUrl = zeffyHostedUrl(zeffyForms.golfMulligans2027);
+const entries = [
+  { name: 'Single golfer', detail: 'Entry for one golfer', price: '$130' },
+  { name: 'Twosome', detail: 'Entry for two golfers', price: '$260' },
+  { name: 'Foursome', detail: 'Entry for a team of four', price: '$520' },
+];
+const sponsorships = [
+  { name: 'Hole sponsor', detail: 'Includes four golfers', price: '$500' },
+  { name: 'Event sponsor', detail: 'Four golfers and a tee box sign', price: '$2,000' },
+];
+---
+<BaseLayout
+  title={`Register: ${event.shortTitle} Golf Tournament`}
+  description={`Register golfers and sponsorships for ${event.shortTitle} on ${event.displayDate} at ${event.venueName}.`}
+  canonicalPath={registerPath}
+  noindex={true}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Events', path: '/events/' },
+    { name: eventTypeLabels[event.eventType], path: eventTypePaths[event.eventType] },
+    { name: event.shortTitle, path: event.canonicalPath },
+    { name: 'Register', path: registerPath },
+  ]}
+>
+  <div class="page-shell register-shell">
+    <header class="register-hero">
+      {event.heroImage && <img src={event.heroImage} alt="" width="1600" height="900" fetchpriority="high" decoding="async" />}
+      <div class="register-hero-shade" aria-hidden="true"></div>
+      <div class="register-hero-content">
+        <p class="register-overline">Golf registration</p>
+        <h1>{registrationOpen ? 'Tee it up for the Hall of Fame' : 'Registration opens soon'}</h1>
+        <p class="register-intro">{event.shortTitle} · hosted by Joe and Barb Rossi</p>
+        <dl class="register-facts" aria-label="Tournament details">
+          <div><dt>Date</dt><dd>{event.displayDate}</dd></div>
+          <div><dt>Course</dt><dd>{event.venueName}<small class="venue-note">{event.venueAddress}</small></dd></div>
+        </dl>
+      </div>
+    </header>
+
+    {registrationOpen && (
+      <ol class="register-steps" aria-label="How registration works">
+        <li><span aria-hidden="true">1</span><div><strong>Pick your entry</strong><small>Single, twosome, foursome or a sponsorship</small></div></li>
+        <li><span aria-hidden="true">2</span><div><strong>Add mulligans</strong><small>6 for $10, picked up at check-in</small></div></li>
+        <li><span aria-hidden="true">3</span><div><strong>Pay securely</strong><small>Receipt and e-tickets by email</small></div></li>
+      </ol>
+    )}
+
+    <div class="register-layout">
+      {registrationOpen ? (
+        <section class="form-panel" aria-labelledby="form-heading">
+          <p class="kicker">Tournament registration</p>
+          <h2 id="form-heading">Register your golfers</h2>
+          <p class="form-lede">Choose an entry for each golfer or team, add each golfer’s name, and add mulligans or a gift to the Hall of Fame before you pay. Sponsors can tell us the name to print on their sign.</p>
+
+          <ZeffyEmbed
+            form={zeffyForms.golf2027}
+            conversion="registration_complete"
+            analytics={{ event_slug: '2027-umpires-cup-v', event_year: '2027' }}
+          />
+
+          <div class="payment-note">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 5a3 3 0 1 1 6 0v3H9V7Zm3 7a2 2 0 0 1 1 3.73V19h-2v-1.27A2 2 0 0 1 12 14Z"/></svg>
+            <p><strong>Secure checkout by Zeffy.</strong> Pay by credit card, debit card or bank transfer. On a phone and prefer Apple Pay or Google Pay? <a href={hostedCheckout} target="_blank" rel="noopener noreferrer" {...trackingAttrs('external_partner_click', { partner: 'Zeffy', link_context: 'golf_2027_register', destination_url: hostedCheckout })}>Open the full-page checkout</a>.</p>
+          </div>
+          <p class="fine-print">Zeffy, our nonprofit ticketing partner, charges the Hall of Fame no platform or processing fees. At checkout it asks for an optional contribution to Zeffy, which you can change to $0. Your receipt and e-tickets arrive by email from Zeffy. See our <a href="/privacy-policy/">Privacy Policy</a> and <a href="/terms/">Terms of Use</a>.</p>
+        </section>
+      ) : (
+        <section class="form-panel" aria-labelledby="form-heading">
+          <p class="kicker">Tournament registration</p>
+          <h2 id="form-heading">Online registration opens soon</h2>
+          <p class="form-lede">Golfer and sponsor registration for {event.shortTitle} will be available here soon.</p>
+          <p>To reserve a sponsorship or a foursome now, email <a href={contactHref}>{site.contactEmail}</a>.</p>
+          <a class="text-link" href={event.canonicalPath}>Back to tournament details <span aria-hidden="true">→</span></a>
+        </section>
+      )}
+
+      <aside class="register-summary" aria-label="Tournament summary">
+        <section class="summary-card">
+          <h3>Golfers</h3>
+          <dl class="price-list">
+            {entries.map((entry) => (
+              <div><dt>{entry.name}<small>{entry.detail}</small></dt><dd>{entry.price}</dd></div>
+            ))}
+          </dl>
+        </section>
+
+        <section class="summary-card">
+          <h3>Sponsorships</h3>
+          <dl class="price-list">
+            {sponsorships.map((entry) => (
+              <div><dt>{entry.name}<small>{entry.detail}</small></dt><dd>{entry.price}</dd></div>
+            ))}
+          </dl>
+        </section>
+
+        <section class="summary-card summary-mulligans">
+          <h3>Mulligans</h3>
+          <p>6 mulligans for $10. Add them when you register, or buy them on their own any time before you tee off. Pick them up at the check-in table.</p>
+          {registrationOpen && <a class="text-link" href={mulligansUrl} target="_blank" rel="noopener noreferrer" {...trackingAttrs('external_partner_click', { partner: 'Zeffy', link_context: 'golf_2027_mulligans', destination_url: mulligansUrl })}>Buy mulligans on their own <span aria-hidden="true">→</span></a>}
+        </section>
+
+        <section class="summary-card summary-help">
+          <h3>Questions?</h3>
+          <p>For sponsorships, team pairings or accessibility questions, email <a href={contactHref}>{site.contactEmail}</a>.</p>
+          <a class="text-link" href={event.canonicalPath}>Back to tournament details <span aria-hidden="true">→</span></a>
+        </section>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .register-shell { display: grid; gap: clamp(1rem, 2.4vw, 1.5rem); width: min(1180px, calc(100% - 2rem)); }
+
+  .register-hero { position: relative; isolation: isolate; overflow: hidden; min-height: clamp(300px, 34vw, 380px); border-radius: 20px; color: white; background: #05182a; box-shadow: 0 26px 64px rgb(3 18 32 / 24%); }
+  .register-hero > img, .register-hero-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .register-hero > img { z-index: -2; object-fit: cover; object-position: 70% 38%; }
+  .register-hero-shade { z-index: -1; background: linear-gradient(90deg, rgb(2 15 28 / 97%) 0%, rgb(2 15 28 / 88%) 42%, rgb(2 15 28 / 30%) 78%, rgb(2 15 28 / 10%) 100%), linear-gradient(0deg, rgb(2 15 28 / 50%), transparent 50%); }
+  .register-hero-content { display: flex; flex-direction: column; justify-content: center; width: min(680px, 66%); min-height: inherit; padding: clamp(1.75rem, 4.5vw, 3.5rem); }
+  .register-overline { width: fit-content; margin: 0 0 .9rem; padding-bottom: .35rem; border-bottom: 2px solid var(--gold); color: #f3ce87; font-size: .76rem; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; }
+  .register-hero h1 { margin: 0; color: white; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.02; letter-spacing: -.035em; text-shadow: 0 3px 22px rgb(0 0 0 / 32%); }
+  .register-intro { margin: .85rem 0 0; color: #f7e8bd; font: 400 clamp(1.05rem, 1.7vw, 1.28rem)/1.45 Georgia, "Times New Roman", serif; }
+  .register-facts { display: flex; flex-wrap: wrap; gap: 1rem 2.25rem; margin: 1.5rem 0 0; padding-top: .95rem; border-top: 1px solid rgb(255 255 255 / 27%); }
+  .register-facts dt { color: #f3ce87; font-size: .7rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+  .register-facts dd { margin: .12rem 0 0; color: white; font-weight: 760; line-height: 1.35; }
+  .venue-note { display: block; margin-top: .2rem; color: #f7e8bd; font-size: .85rem; font-weight: 500; }
+
+  .register-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin: 0; padding: 0; list-style: none; }
+  .register-steps li { display: flex; align-items: center; gap: .8rem; padding: .9rem 1rem; border: 1px solid var(--surface-border); border-radius: 12px; background: var(--surface-bg); box-shadow: var(--surface-shadow); }
+  .register-steps span { display: inline-grid; flex: 0 0 auto; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; color: var(--navy); background: var(--gold); font: 800 1rem/1 system-ui, sans-serif; }
+  .register-steps strong { display: block; color: var(--navy); font: 700 1.02rem/1.25 Georgia, serif; }
+  .register-steps small { display: block; margin-top: .15rem; color: var(--muted); }
+
+  .register-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr); gap: clamp(1rem, 2.4vw, 1.5rem); align-items: start; }
+  .form-panel, .summary-card { border: 1px solid var(--surface-border); border-radius: 14px; background: var(--surface-bg); box-shadow: var(--surface-shadow); }
+  .form-panel { display: grid; gap: 1rem; padding: clamp(1.15rem, 3vw, 2rem); }
+  .kicker { margin: 0; color: #7c5817; font-size: .74rem; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+  .form-panel h2 { margin: -.4rem 0 0; font-size: clamp(1.8rem, 3.2vw, 2.4rem); }
+  .form-lede { margin: 0; color: #344252; }
+  .payment-note { display: flex; align-items: flex-start; gap: .75rem; padding: .9rem 1rem; border-radius: 10px; color: var(--navy); background: #eef3f7; }
+  .payment-note svg { flex: 0 0 auto; margin-top: .1rem; }
+  .payment-note p { margin: 0; color: #22303d; }
+  .payment-note a { color: var(--navy); font-weight: 750; }
+  .fine-print { margin: 0; color: var(--muted); font-size: .9rem; }
+
+  .register-summary { display: grid; gap: 1rem; position: sticky; top: 1rem; }
+  .summary-card { padding: 1.1rem 1.2rem; }
+  .summary-card h3 { margin: 0 0 .55rem; color: var(--navy); font-size: 1.2rem; }
+  .summary-card p { margin: 0; color: #344252; font-size: .95rem; }
+  .price-list { display: grid; gap: .55rem; margin: 0; }
+  .price-list div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: .55rem; border-bottom: 1px solid var(--line); }
+  .price-list div:last-child { padding-bottom: 0; border-bottom: 0; }
+  .price-list dt { color: var(--ink); font-weight: 750; }
+  .price-list dt small { display: block; color: var(--muted); font-weight: 500; font-size: .82rem; }
+  .price-list dd { margin: 0; color: var(--navy); font: 700 1.4rem/1 Georgia, serif; }
+  .summary-mulligans .text-link { display: inline-block; margin-top: .7rem; }
+  .summary-help { background: #fff7df; border-color: rgb(232 182 70 / 45%); }
+  .summary-help p { margin-bottom: .7rem; }
+  .text-link { color: var(--navy); font-weight: 850; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+  @media (max-width: 900px) {
+    .register-layout { grid-template-columns: 1fr; }
+    .register-summary { position: static; }
+  }
+
+  @media (max-width: 700px) {
+    .register-hero { min-height: 340px; }
+    .register-hero-shade { background: linear-gradient(0deg, rgb(2 15 28 / 98%) 0%, rgb(2 15 28 / 88%) 60%, rgb(2 15 28 / 40%) 100%); }
+    .register-hero-content { justify-content: flex-end; width: 100%; padding: 1.5rem 1.15rem 1.6rem; }
+    .register-facts { display: grid; grid-template-columns: 1fr; gap: .6rem; }
+    .register-steps { grid-template-columns: 1fr; }
+  }
+</style>
