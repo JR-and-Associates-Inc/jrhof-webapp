@@ -102,6 +102,17 @@ if (online?.priceApproved && registrationOpen && registrationUrl) {
     { ...regularOffer, name: 'Regular' },
   ] : regularOffer;
 }
+// Events without a registrations.ts entry (golf) list their prices from events.ts.
+if (!online && registrationOpen && registrationUrl && event.offers?.length) {
+  eventSchema.offers = event.offers.map((offer) => ({
+    '@type': 'Offer',
+    name: offer.name,
+    price: (offer.priceCents / 100).toFixed(2),
+    priceCurrency: 'USD',
+    url: new URL(registrationUrl, Astro.site).href,
+    availability: 'https://schema.org/InStock',
+  }));
+}
 if (event.sponsors.length) eventSchema.sponsor = event.sponsors.map((sponsor) => ({ '@type': 'Organization', name: sponsor.name, ...(sponsor.url ? { url: sponsor.url } : {}) }));
 // Google requires startDate and location on Event markup, so an event whose
 // date or venue is not yet recorded publishes no Event schema at all; the page
@@ -110,7 +121,7 @@ const hasEventSchema = Boolean(eventSchema.startDate && eventSchema.location);
 // Lead photograph for past-event pages: the event's hero image, else its gallery cover.
 const cover = galleryCover(event);
 const overviewPhoto = event.heroImage
-  ? { src: event.heroImage, alt: `${event.title}`, width: 1600, height: 1067 }
+  ? { src: event.heroImage, alt: event.heroImageAlt ?? `${event.title}`, width: 1600, height: 1067 }
   : cover ? { src: cover.src, alt: cover.alt, width: cover.width, height: cover.height, position: galleryCoverPosition(event) } : undefined;
 const dateParts = eventDateParts(event);
 const relatedEvents = [...upcomingEvents, ...completedEvents, ...events.filter((record) => record.status === 'archived')]
