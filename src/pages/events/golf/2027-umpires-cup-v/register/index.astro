@@ -1,0 +1,177 @@
+---
+// Registration page for the 2027 Umpire's Cup V. noindex and excluded from the
+// sitemap. Until the Zeffy golf form exists it shows the entry fees,
+// sponsorships and what's included, with an "opens soon" notice where the form
+// will go. To open registration: add the form to src/config/zeffy.ts as
+// golf2027, then set the event and registration status to open in
+// src/data/events.ts (docs/operations/ZEFFY.md).
+import BaseLayout from '../../../../../components/BaseLayout.astro';
+import ZeffyEmbed from '../../../../../components/ZeffyEmbed.astro';
+import { site, trackingAttrs } from '../../../../../config/site';
+import { zeffyForms, zeffyHostedUrl, type ZeffyForm } from '../../../../../config/zeffy';
+import { eventTypeLabels, eventTypePaths, getEvent } from '../../../../../data/events';
+import { golf2027 } from '../../../../../data/golf';
+import { formatUsd } from '../../../../../data/registrations';
+
+const event = getEvent(golf2027.eventRecordId);
+const registerPath = golf2027.registerPath;
+const contactHref = `mailto:${site.contactEmail}`;
+// The golf form is added to zeffyForms only once it exists in Zeffy.
+const golfForm = (zeffyForms as Partial<Record<string, ZeffyForm>>).golf2027;
+const formReady = event.registration?.status === 'open' && Boolean(golfForm);
+const singlePrice = golf2027.entries.find((entry) => entry.id === 'single');
+---
+<BaseLayout
+  title={`Register: ${event.shortTitle} Golf Tournament`}
+  description={`Entry fees, sponsorships and registration for the ${event.shortTitle} golf tournament on ${event.displayDate} at ${event.venueName}.`}
+  canonicalPath={registerPath}
+  noindex={true}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Events', path: '/events/' },
+    { name: eventTypeLabels[event.eventType], path: eventTypePaths[event.eventType] },
+    { name: event.shortTitle, path: event.canonicalPath },
+    { name: 'Register', path: registerPath },
+  ]}
+>
+  <div class="page-shell register-shell">
+    <header class="register-hero">
+      {event.heroImage && <img src={event.heroImage} alt="" width="2000" height="1333" fetchpriority="high" decoding="async" />}
+      <div class="register-hero-shade" aria-hidden="true"></div>
+      <div class="register-hero-content">
+        <p class="register-overline">Golf registration</p>
+        <h1>{formReady ? 'Register your golfers' : 'Registration opens soon'}</h1>
+        <p class="register-intro">{event.shortTitle} · Hosted by {golf2027.hosts}</p>
+        <dl class="register-facts" aria-label="Tournament details">
+          <div><dt>Date</dt><dd>{event.displayDate}</dd></div>
+          <div><dt>Course</dt><dd>{event.venueName}<small class="venue-note">{event.venueAddress}</small></dd></div>
+          {singlePrice && <div><dt>Entry</dt><dd>{formatUsd(singlePrice.priceCents)} per golfer</dd></div>}
+        </dl>
+      </div>
+    </header>
+
+    <div class="register-layout">
+      {formReady && golfForm ? (
+        <section class="form-panel" aria-labelledby="form-heading">
+          <p class="kicker">Golf registration</p>
+          <h2 id="form-heading">Choose your entry</h2>
+          <p class="form-lede">Choose a single, twosome or team entry, or a sponsorship, then add each golfer’s details.</p>
+          <ZeffyEmbed
+            form={golfForm}
+            conversion="registration_complete"
+            analytics={{ event_slug: event.slug, event_year: String(event.year) }}
+          />
+          <p class="fine-print">Zeffy, our nonprofit ticketing partner, charges the Hall of Fame no platform or processing fees. At checkout it asks for an optional contribution to Zeffy, which you can change to $0. See our <a href="/privacy-policy/">Privacy Policy</a> and <a href="/terms/">Terms of Use</a>. <a href={zeffyHostedUrl(golfForm)} target="_blank" rel="noopener noreferrer" {...trackingAttrs('external_partner_click', { partner: 'Zeffy', link_context: 'golf_2027_register', destination_url: zeffyHostedUrl(golfForm) })}>Open the full-page form</a>.</p>
+        </section>
+      ) : (
+        <section class="form-panel" aria-labelledby="form-heading" data-golf-registration-placeholder>
+          <p class="kicker">Golf registration</p>
+          <h2 id="form-heading">Online registration opens soon</h2>
+          <p class="form-lede">Save the date: {event.displayDate}, at {event.venueName} in Golden. The online registration form will appear on this page soon.</p>
+          <div class="placeholder-box" role="note">
+            <p><strong>The registration form is on its way.</strong> Check back here to register golfers and sponsorships online.</p>
+          </div>
+          <p>Questions about playing or sponsoring? Email <a href={contactHref}>{site.contactEmail}</a>.</p>
+          <a class="text-link" href={event.canonicalPath}>Back to tournament details <span aria-hidden="true">→</span></a>
+        </section>
+      )}
+
+      <aside class="register-summary" aria-label="Tournament summary">
+        <section class="summary-card">
+          <h2>Entry fees</h2>
+          <dl class="price-list">
+            {golf2027.entries.map((entry) => (
+              <div>
+                <dt>{entry.name}{entry.detail && <small>{entry.detail}</small>}</dt>
+                <dd>{formatUsd(entry.priceCents)}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section class="summary-card">
+          <h2>Sponsorships</h2>
+          <dl class="price-list">
+            {golf2027.sponsorships.map((option) => (
+              <div>
+                <dt>{option.name}{option.detail && <small>{option.detail}</small>}</dt>
+                <dd>{formatUsd(option.priceCents)}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section class="summary-card">
+          <h2>What you get</h2>
+          <ul class="plain-list">{golf2027.included.map((item) => <li>{item}</li>)}</ul>
+        </section>
+
+        <section class="summary-card">
+          <h2>Format and awards</h2>
+          <p>Ladies are most welcome to play as part of a mixed couples’ foursome. Awards go to:</p>
+          <ul class="plain-list">{golf2027.awards.map((item) => <li>{item}</li>)}</ul>
+        </section>
+
+        <section class="summary-card summary-help">
+          <h2>Questions?</h2>
+          <p>Email <a href={contactHref}>{site.contactEmail}</a> about playing, sponsoring or accessibility.</p>
+          <a class="text-link" href={event.canonicalPath}>Back to tournament details <span aria-hidden="true">→</span></a>
+        </section>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .register-shell { display: grid; gap: clamp(1rem, 2.4vw, 1.5rem); width: min(1180px, calc(100% - 2rem)); }
+
+  .register-hero { position: relative; isolation: isolate; overflow: hidden; min-height: clamp(300px, 34vw, 380px); border-radius: 20px; color: white; background: #05182a; box-shadow: 0 26px 64px rgb(3 18 32 / 24%); }
+  .register-hero > img, .register-hero-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .register-hero > img { z-index: -2; object-fit: cover; object-position: 60% center; }
+  .register-hero-shade { z-index: -1; background: linear-gradient(90deg, rgb(2 15 28 / 97%) 0%, rgb(2 15 28 / 88%) 42%, rgb(2 15 28 / 35%) 78%, rgb(2 15 28 / 15%) 100%), linear-gradient(0deg, rgb(2 15 28 / 50%), transparent 50%); }
+  .register-hero-content { display: flex; flex-direction: column; justify-content: center; width: min(680px, 66%); min-height: inherit; padding: clamp(1.75rem, 4.5vw, 3.5rem); }
+  .register-overline { width: fit-content; margin: 0 0 .9rem; padding-bottom: .35rem; border-bottom: 2px solid var(--gold); color: #f3ce87; font-size: .76rem; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; }
+  .register-hero h1 { margin: 0; color: white; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1; letter-spacing: -.035em; text-shadow: 0 3px 22px rgb(0 0 0 / 32%); }
+  .register-intro { margin: .85rem 0 0; color: #f7e8bd; font: 400 clamp(1.05rem, 1.7vw, 1.28rem)/1.45 Georgia, "Times New Roman", serif; }
+  .register-facts { display: flex; flex-wrap: wrap; gap: 1rem 2.25rem; margin: 1.5rem 0 0; padding-top: .95rem; border-top: 1px solid rgb(255 255 255 / 27%); }
+  .register-facts dt { color: #f3ce87; font-size: .7rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+  .register-facts dd { margin: .12rem 0 0; color: white; font-weight: 760; line-height: 1.35; }
+  .venue-note { display: block; margin-top: .2rem; color: #f7e8bd; font-size: .85rem; font-weight: 500; }
+
+  .register-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr); gap: clamp(1rem, 2.4vw, 1.5rem); align-items: start; }
+  .form-panel, .summary-card { border: 1px solid var(--surface-border); border-radius: 14px; background: var(--surface-bg); box-shadow: var(--surface-shadow); }
+  .form-panel { display: grid; gap: 1rem; padding: clamp(1.15rem, 3vw, 2rem); }
+  .form-panel p { margin: 0; }
+  .kicker { margin: 0; color: #7c5817; font-size: .74rem; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+  .form-panel h2 { margin: -.4rem 0 0; font-size: clamp(1.8rem, 3.2vw, 2.4rem); }
+  .form-lede { color: #344252; }
+  .placeholder-box { padding: 1.1rem 1.2rem; border: 2px dashed rgb(186 131 47 / 55%); border-radius: 12px; background: #fff7df; }
+  .placeholder-box p { color: #4b3610; }
+  .fine-print { color: var(--muted); font-size: .9rem; }
+
+  .register-summary { display: grid; gap: 1rem; }
+  .summary-card { padding: 1.1rem 1.2rem; }
+  .summary-card h2 { margin: 0 0 .55rem; color: var(--navy); font-size: 1.2rem; }
+  .summary-card p { margin: 0 0 .5rem; color: #344252; font-size: .95rem; }
+  .price-list { display: grid; gap: .55rem; margin: 0; }
+  .price-list div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: .55rem; border-bottom: 1px solid var(--line); }
+  .price-list div:last-child { padding-bottom: 0; border-bottom: 0; }
+  .price-list dt { color: var(--ink); font-weight: 750; }
+  .price-list dt small { display: block; color: var(--muted); font-weight: 500; font-size: .82rem; }
+  .price-list dd { margin: 0; color: var(--navy); font: 700 1.4rem/1 Georgia, serif; white-space: nowrap; }
+  .plain-list { margin: 0; padding-left: 1.1rem; color: #344252; font-size: .95rem; }
+  .plain-list li + li { margin-top: .2rem; }
+  .summary-help { background: #fff7df; border-color: rgb(232 182 70 / 45%); }
+  .text-link { color: var(--navy); font-weight: 850; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+  @media (max-width: 900px) {
+    .register-layout { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 700px) {
+    .register-hero { min-height: 340px; }
+    .register-hero-shade { background: linear-gradient(0deg, rgb(2 15 28 / 98%) 0%, rgb(2 15 28 / 88%) 60%, rgb(2 15 28 / 40%) 100%); }
+    .register-hero-content { justify-content: flex-end; width: 100%; padding: 1.5rem 1.15rem 1.6rem; }
+    .register-facts { display: grid; grid-template-columns: 1fr; gap: .6rem; }
+  }
+</style>
