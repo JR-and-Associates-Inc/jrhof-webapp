@@ -76,6 +76,8 @@ export interface EventRecord {
    * as schema.org Offers while registration is open; must match the Zeffy campaign.
    */
   offers?: { name: string; priceCents: number }[];
+  /** When those offers went on sale (ISO 8601); published as each Offer's validFrom. */
+  offersValidFrom?: string;
   flyer?: EventDocument;
   program?: EventDocument;
   registration?: EventRegistration;
@@ -180,6 +182,8 @@ export const events: EventRecord[] = [
       { name: 'Hole sponsor (four golfers)', priceCents: 50000 },
       { name: 'Event sponsor (four golfers and a tee box sign)', priceCents: 200000 },
     ],
+    // Sales opened when the Zeffy campaign was published (see status above).
+    offersValidFrom: '2026-12-03T00:00:00-07:00',
     registration: {
       status: 'open',
       url: '/events/golf/2027-umpires-cup-v/register/',

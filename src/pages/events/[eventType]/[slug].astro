@@ -111,6 +111,7 @@ if (!online && registrationOpen && registrationUrl && event.offers?.length) {
     priceCurrency: 'USD',
     url: new URL(registrationUrl, Astro.site).href,
     availability: 'https://schema.org/InStock',
+    ...(event.offersValidFrom ? { validFrom: event.offersValidFrom } : {}),
   }));
 }
 if (event.sponsors.length) eventSchema.sponsor = event.sponsors.map((sponsor) => ({ '@type': 'Organization', name: sponsor.name, ...(sponsor.url ? { url: sponsor.url } : {}) }));
