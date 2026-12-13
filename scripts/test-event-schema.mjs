@@ -38,6 +38,10 @@ for (const file of eventPages) {
     assert.match(String(event.startDate || ''), /^\d{4}-\d{2}-\d{2}/, `${label}: Event schema is missing startDate.`);
     assert.equal(event.location?.['@type'], 'Place', `${label}: Event schema is missing a Place location.`);
     assert.ok(event.location.name || event.location.address, `${label}: Event location needs a name or address.`);
+    // Search Console flags an Offer without validFrom (when it went on sale).
+    for (const offer of [event.offers ?? []].flat()) {
+      assert.match(String(offer.validFrom || ''), /^\d{4}-\d{2}-\d{2}/, `${label}: Offer "${offer.name ?? ''}" is missing validFrom.`);
+    }
   }
 }
 assert.ok(withEvent > 0, 'At least one event page should publish Event structured data.');

@@ -66,7 +66,7 @@ const sponsorships = [
         <section class="form-panel" aria-labelledby="form-heading">
           <p class="kicker">Tournament registration</p>
           <h2 id="form-heading">Register your golfers</h2>
-          <p class="form-lede">Choose an entry for each golfer or team, add each golfer’s name, and add mulligans, raffle tickets or a gift to the Hall of Fame before you pay. Sponsors can tell us the name to print on their sign.</p>
+          <p class="form-lede">Choose an entry for each golfer or team, add each golfer’s name, and add mulligans, raffle tickets or a gift to the Hall of Fame before you pay. Sponsors can tell us the name to print on their sign, and singles and twosomes can tell us who they’d like to be paired with.</p>
 
           <ZeffyEmbed
             form={zeffyForms.golf2027}
@@ -98,6 +98,7 @@ const sponsorships = [
               <div><dt>{entry.name}<small>{entry.detail}</small></dt><dd>{entry.price}</dd></div>
             ))}
           </dl>
+          <p class="summary-note">This year’s giveaway is a hat, so there’s no shirt size to pick.</p>
         </section>
 
         <section class="summary-card">
@@ -173,6 +174,7 @@ const sponsorships = [
   .price-list dt { color: var(--ink); font-weight: 750; }
   .price-list dt small { display: block; color: var(--muted); font-weight: 500; font-size: .82rem; }
   .price-list dd { margin: 0; color: var(--navy); font: 700 1.4rem/1 Georgia, serif; }
+  .summary-card .summary-note { margin-top: .7rem; }
   .summary-mulligans .price-list { margin-bottom: .7rem; }
   .summary-mulligans .text-link { display: inline-block; margin-top: .7rem; }
   .summary-help { background: #fff7df; border-color: rgb(232 182 70 / 45%); }
