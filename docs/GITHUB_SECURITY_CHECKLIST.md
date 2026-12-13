@@ -3,7 +3,7 @@
 ## Repository target
 
 - Dependency graph enabled.
-- Dependabot alerts, security updates, grouped security updates, and weekly grouped version updates enabled.
+- Dependabot alerts, security updates, grouped security updates, and monthly grouped version updates enabled. Dependabot pull requests are merged by hand once `site` passes; no workflow merges them automatically, because every merge to `main` deploys the live site.
 - CodeQL default setup enabled for JavaScript/TypeScript.
 - Secret scanning and push protection enabled if the repository/plan supports them; verify status after activation.
 - Private vulnerability reporting enabled and the public `SECURITY.md` points to it.
