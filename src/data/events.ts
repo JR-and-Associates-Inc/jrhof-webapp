@@ -69,6 +69,15 @@ export interface EventRecord {
   description: string;
   recap?: string;
   heroImage?: string;
+  /** Alt text for heroImage where the photo shows something specific. */
+  heroImageAlt?: string;
+  /**
+   * Ticket prices for events without a registrations.ts entry (golf). Published
+   * as schema.org Offers while registration is open; must match the Zeffy campaign.
+   */
+  offers?: { name: string; priceCents: number }[];
+  /** When those offers went on sale (ISO 8601); published as each Offer's validFrom. */
+  offersValidFrom?: string;
   flyer?: EventDocument;
   program?: EventDocument;
   registration?: EventRegistration;
@@ -136,6 +145,57 @@ export const events: EventRecord[] = [
     seoTitle: '2027 Hall of Fame Induction Banquet',
     seoDescription: 'Celebrate Kirby Clock, Sean Grogan, and Brent Mulliniks at the 2027 Hall of Fame Induction Banquet, February 6, 2027, noon–4 p.m., at Holiday Inn Denver–Lakewood.',
     seoDescriptionRegistrationOpen: 'Register for the 2027 Hall of Fame Induction Banquet honoring Kirby Clock, Sean Grogan, and Brent Mulliniks, Saturday, February 6, 2027, in Lakewood, Colorado.',
+  },
+  {
+    id: 'golf-2027',
+    eventType: 'golf',
+    year: 2027,
+    slug: '2027-umpires-cup-v',
+    canonicalPath: '/events/golf/2027-umpires-cup-v/',
+    title: '2027 Joe Rossi Umpires Hall of Fame Presents – The Umpire’s Cup V',
+    shortTitle: 'The Umpire’s Cup V',
+    subtitle: 'The Hall of Fame’s annual summer golf fundraiser',
+    // Registration opened December 3, 2026, when the Zeffy campaign was published.
+    status: 'registration-open',
+    startDate: '2027-06-26T08:00:00-06:00',
+    endDate: '2027-06-26T15:00:00-06:00',
+    displayDate: 'Saturday, June 26, 2027 · 8 a.m.–3 p.m.',
+    venueName: 'Applewood Golf Club',
+    venueAddress: '14001 W. 32nd Ave., Golden, CO 80401',
+    venuePostalAddress: {
+      streetAddress: '14001 W. 32nd Ave.',
+      addressLocality: 'Golden',
+      addressRegion: 'CO',
+      postalCode: '80401',
+      addressCountry: 'US',
+    },
+    location: 'Golden, Colorado',
+    description: 'Join hosts Joe and Barb Rossi for The Umpire’s Cup V at Applewood Golf Club in Golden, in support of the Joe Rossi Umpires Hall of Fame.',
+    recap: 'Single golfer $130, twosome $260, foursome $520. Hole sponsorships ($500) and event sponsorships ($2,000) each include four golfers. Add mulligans and raffle tickets when you register.',
+    // Joe Rossi teeing off at The Umpire’s Cup III (2025 gallery photo 89).
+    heroImage: 'https://media.jrhof.org/events/golf/2025/umpires-cup-iii/v1/web/2025-umpires-cup-iii-089.webp',
+    heroImageAlt: 'Joe Rossi tees off at The Umpire’s Cup III in 2025',
+    offers: [
+      { name: 'Single golfer', priceCents: 13000 },
+      { name: 'Twosome', priceCents: 26000 },
+      { name: 'Foursome', priceCents: 52000 },
+      { name: 'Hole sponsor (four golfers)', priceCents: 50000 },
+      { name: 'Event sponsor (four golfers and a tee box sign)', priceCents: 200000 },
+    ],
+    // Sales opened when the Zeffy campaign was published (see status above).
+    offersValidFrom: '2026-12-03T00:00:00-07:00',
+    registration: {
+      status: 'open',
+      url: '/events/golf/2027-umpires-cup-v/register/',
+      note: 'Registration is open. Add mulligans and raffle tickets when you register.',
+    },
+    gallery: { status: 'unavailable' },
+    sponsors: [],
+    inductees: [],
+    documents: [],
+    seoTitle: '2027 Umpire’s Cup V Golf Tournament',
+    seoDescription: 'Golf with the Joe Rossi Umpires Hall of Fame at The Umpire’s Cup V, Saturday, June 26, 2027, at Applewood Golf Club in Golden, Colorado.',
+    seoDescriptionRegistrationOpen: 'Register for The Umpire’s Cup V golf tournament, June 26, 2027, at Applewood Golf Club in Golden, Colorado. Singles $130, foursomes $520, sponsorships available.',
   },
   {
     id: 'golf-2026',

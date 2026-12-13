@@ -58,8 +58,13 @@ for (const [relative, context] of pages) {
   assert.ok(!/href="https?:\/\/(?:www\.)?zeffy\.com/.test(section), `${relative}: the sign-up must not link out to Zeffy`);
 }
 
-// The 2027 banquet page and its register page keep one primary call to action (no sign-up there).
-for (const relative of ['events/induction-banquet/2027-hall-of-fame-induction-banquet/index.html', 'events/induction-banquet/2027-hall-of-fame-induction-banquet/register/index.html']) {
+// The 2027 banquet page and every register page keep one primary call to action (no sign-up there).
+const registerPages = fs.readdirSync(path.join(dist, 'events'), { recursive: true })
+  .map(String)
+  .filter((relative) => /(^|\/)register\/index\.html$/.test(relative))
+  .map((relative) => `events/${relative}`);
+assert.ok(registerPages.length >= 1, 'Expected at least one register page.');
+for (const relative of ['events/induction-banquet/2027-hall-of-fame-induction-banquet/index.html', ...registerPages]) {
   assert.ok(!read(relative).includes('<section class="newsletter-signup"'), `${relative}: must not carry the sign-up.`);
 }
 

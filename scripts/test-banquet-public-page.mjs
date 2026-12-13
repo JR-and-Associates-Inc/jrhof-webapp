@@ -48,7 +48,7 @@ for (const expected of [
   'Grilled chicken breast with lemon caper sauce, served with pasta and fresh steamed broccoli.',
   'becoming DoubleTree by Hilton',
   'Kirby Clock', 'Sean Grogan', 'Brent Mulliniks', 'noon–4 p.m.',
-  'Biography coming soon',
+  'Read biography →',
   priceApproved ? '$43 per seat through December 13, 2026' : 'To be announced',
   seatingPolicy,
   'Get directions in Google Maps',
@@ -60,6 +60,9 @@ for (const expected of [
 ]) {
   assert(eventHtml.includes(expected), `2027 banquet page is missing: ${expected}`);
 }
+// All three 2027 honorees now have biographies (Kirby Clock's added December 13, 2026).
+assert(!eventHtml.includes('Biography coming soon'), '2027 banquet page still says a biography is coming soon.');
+assert((eventHtml.match(/Class of 2027 · Read biography →/g) || []).length === 3, '2027 banquet page must link all three honoree biographies.');
 // Once registration is open, nothing on the page (meta description, social cards,
 // JSON-LD) may still say it opens soon.
 if (registrationOpen) {
