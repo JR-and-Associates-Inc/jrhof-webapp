@@ -2,11 +2,13 @@
 #
 # Volunteers maintain this site a few times a year, so version updates are
 # batched: about one npm pull request and one GitHub Actions pull request a
-# month, opened on the first of the month. Merge them by hand once `site` passes
-# (see docs/ROADMAP.md). Every merge to main deploys the live site.
+# month, opened on the first of the month. Minor and patch updates merge on
+# their own once `site` passes (.github/workflows/dependabot-auto-merge.yml);
+# major updates wait for a person. Every merge to main deploys the live site.
 #
 # Security updates are not held to this schedule. Dependabot opens them as soon
-# as an advisory affects a dependency, grouped into one pull request.
+# as an advisory affects a dependency, grouped into one pull request, and they
+# merge on their own the same way when they are minor or patch updates.
 version: 2
 updates:
   - package-ecosystem: npm

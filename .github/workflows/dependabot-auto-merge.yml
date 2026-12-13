@@ -1,0 +1,47 @@
+name: Dependabot auto-merge
+
+# Queues GitHub auto-merge for Dependabot's minor and patch updates (version
+# and security). GitHub then squash-merges the pull request only after the
+# required `site` check passes on an up-to-date branch, which deploys the site.
+# Major updates, and every pull request a person opens, still need a person to
+# merge. The maintainer chose this on December 13, 2026 (see AGENTS.md).
+#
+# Runs only when Dependabot opens or updates its own pull request. There is no
+# schedule, so nothing runs (or emails) when there is nothing to merge.
+# Uses only the gh CLI that ships on the runner: no third-party action.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  enable:
+    if: github.actor == 'dependabot[bot]' && github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Queue auto-merge for minor and patch updates
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: |
+          set -euo pipefail
+          # Dependabot records each update's semver level in its commit message.
+          types=$(gh pr view "$PR_URL" --json commits --jq '.commits[].messageBody' \
+            | grep -oE 'update-type: version-update:semver-[a-z]+' | sort -u || true)
+          if [ -z "$types" ]; then
+            echo "No update-type metadata found. Leaving this pull request for a person."
+            exit 0
+          fi
+          if echo "$types" | grep -qvE 'semver-(patch|minor)$'; then
+            echo "Contains a major or unknown update. Leaving this pull request for a person."
+            exit 0
+          fi
+          gh pr merge --auto --squash "$PR_URL"
+          echo "Auto-merge queued. GitHub merges once the required checks pass."
