@@ -43,6 +43,6 @@ jrhof.org is the permanent public archive of Colorado high school baseball umpir
 
 ## Standing maintenance
 
-- **Monthly:** merge the grouped Dependabot updates once CI passes; check the Ad Grants compliance numbers.
+- **Monthly:** check that the grouped Dependabot updates merged on their own, and merge any major update by hand once CI passes; check the Ad Grants compliance numbers.
 - **After each event:** update the event status, recap, and gallery (see [events-architecture.md](events-architecture.md) and [MEDIA.md](MEDIA.md)), and pause that event's ad group.
 - **Yearly:** run the audit checklist in [CLOUDFLARE.md](CLOUDFLARE.md), review this roadmap, and confirm the Ad Grants program survey was answered.

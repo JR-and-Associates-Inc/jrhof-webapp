@@ -1,25 +1,41 @@
+# Dependency updates for jrhof.org.
+#
+# Volunteers maintain this site a few times a year, so version updates are
+# batched: about one npm pull request and one GitHub Actions pull request a
+# month, opened on the first of the month. Minor and patch updates merge on
+# their own once `site` passes (.github/workflows/dependabot-auto-merge.yml);
+# major updates wait for a person. Every merge to main deploys the live site.
+#
+# Security updates are not held to this schedule. Dependabot opens them as soon
+# as an advisory affects a dependency, grouped into one pull request, and they
+# merge on their own the same way when they are minor or patch updates.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
       time: "08:00"
       timezone: America/Denver
-    open-pull-requests-limit: 5
+    # Skip releases younger than a week. Fast follow-up releases (wrangler
+    # ships often) then land in one pull request instead of several, and a bad
+    # release is usually pulled before it reaches the site. Security updates
+    # ignore this delay.
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
     groups:
       npm-security:
         applies-to: security-updates
         patterns:
           - "*"
-      npm-production:
-        dependency-type: production
-        update-types:
-          - minor
-          - patch
-      npm-development:
-        dependency-type: development
+      # One pull request for every minor and patch update, production and
+      # development together. Major updates still arrive one per package,
+      # because they can change how the site builds and need a closer look.
+      npm-minor-patch:
+        applies-to: version-updates
+        patterns:
+          - "*"
         update-types:
           - minor
           - patch
@@ -27,11 +43,10 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
       time: "08:15"
       timezone: America/Denver
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 2
     groups:
       github-actions:
         patterns:
