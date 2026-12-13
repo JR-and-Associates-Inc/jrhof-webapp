@@ -34,7 +34,7 @@ A second workflow, `.github/workflows/baseline-check.yml`, runs `bash scripts/ch
 
 Never do these without explicit approval from the maintainer in the conversation or the pull request:
 
-- Merge to `main`, turn on auto-merge for a pull request (it merges by itself once `site` passes), or run `npm run deploy` / any `wrangler deploy` (real production deploys).
+- Merge to `main`, turn on auto-merge for a pull request (it merges by itself once `site` passes), or run `npm run deploy` / any `wrangler deploy` (real production deploys). The one standing exception: `.github/workflows/dependabot-auto-merge.yml` queues auto-merge for Dependabot's minor and patch updates, which the maintainer approved on December 13, 2026. Site changes still come only through pull requests a person merges.
 - `npm run event:media -- upload --apply` or `npm run portraits -- upload --apply` (writes to the public R2 bucket).
 - Any change in Cloudflare, Google (GTM, GA4, Ads, Search Console), Stripe, or Zeffy dashboards.
 - Opening 2027 banquet registration on `main` (needs board approval).
