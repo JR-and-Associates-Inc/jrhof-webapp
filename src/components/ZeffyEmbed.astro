@@ -10,6 +10,7 @@
 // data-clarity-mask keeps the form area out of Clarity recordings (ADR-018).
 import { zeffyEmbedPath, zeffyEmbedScript, zeffyHostedUrl, zeffyOrigin, type ZeffyForm } from '../config/zeffy';
 import type { ZeffyConversion } from '../lib/zeffyTracking';
+import { trackingAttrs } from '../config/site';
 
 interface Props {
   form: ZeffyForm;
@@ -28,6 +29,9 @@ interface Props {
 
 const { form, minHeight = 640, conversion, analytics = {}, directLink = true, lazy = false, loadLabel = 'Show the form' } = Astro.props;
 const embedPath = zeffyEmbedPath(form);
+const hostedUrl = zeffyHostedUrl(form);
+// Sign-ups finished on Zeffy's own page never return here, so at least count the hand-off.
+const directLinkTracking = trackingAttrs('external_partner_click', { partner: 'Zeffy', link_context: 'zeffy_form_not_loading', destination_url: hostedUrl });
 ---
 <div
   class="zeffy-frame"
@@ -52,7 +56,7 @@ const embedPath = zeffyEmbedPath(form);
       loading="lazy"
     ></iframe>
   </div>
-  {directLink && <p class="zeffy-direct">Form not loading? <a href={zeffyHostedUrl(form)} target="_blank" rel="noopener noreferrer">Open the registration form on Zeffy</a>.</p>}
+  {directLink && <p class="zeffy-direct">Form not loading? <a href={hostedUrl} target="_blank" rel="noopener noreferrer" {...directLinkTracking}>Open the registration form on Zeffy</a>.</p>}
 </div>
 
 <script>
