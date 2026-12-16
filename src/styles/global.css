@@ -180,6 +180,12 @@ main { flex: 1 0 auto; min-height: 55vh; }
 .event-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 1rem; }
 
 @media (max-width: 760px) {
+  /* Phones get a 960px background (about 90 KB instead of 380 KB) painted on a
+     fixed layer, so scrolling doesn't repaint the photo. The page surfaces are
+     94% opaque, so their 2px backdrop blur is dropped here to save paint work. */
+  body { background: transparent; }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--page-overlay) url('/images/diamond_bg-mobile.webp') center top / cover no-repeat; }
+  .surface, .page-surface, .page-hero, .home-block { backdrop-filter: none; }
   .header-inner { grid-template-columns: 44px minmax(0, 1fr) 44px; width: min(100% - .75rem, 1180px); gap: .45rem; padding-block: .8rem; }
   .header-inner > img { width: 44px; height: 44px; }
   .brand-copy { min-width: 0; text-align: left; }
