@@ -4,7 +4,7 @@ How jrhof.org measures visits and outcomes, which event names the site sends, wh
 
 ## Loaders: one per tool
 
-- **Google Tag Manager `GTM-WGDF4SBN`** is loaded by `src/components/BaseLayout.astro` and is the only Google loader. GA4 (`G-VYQQ5E7ZHM`) and the Google Ads tag (`AW-17438185594`) are configured inside GTM. Never add `gtag`, GA4 or Ads snippets to the code, and never enable Google tools in Cloudflare Zaraz.
+- **Google Tag Manager `GTM-WGDF4SBN`** is loaded by `src/components/BaseLayout.astro` and is the only Google loader. It loads a moment after the page so the tags don't slow the first screen on phones: on the visitor's first scroll, tap, click or key press, when `jrhofTrack()` pushes an event, or 3.5 seconds after the page's `load` event, whichever comes first (December 16, 2026). Events pushed before then wait in `dataLayer` and GTM sends them on load. The trade-off: a visitor who leaves within about 3.5 seconds without touching the page sends no GA4 page view, and a same-tab click in that window (such as a Donate link) can be lost. GA4 (`G-VYQQ5E7ZHM`) and the Google Ads tag (`AW-17438185594`) are configured inside GTM. Never add `gtag`, GA4 or Ads snippets to the code, and never enable Google tools in Cloudflare Zaraz.
 - **Cloudflare Web Analytics** is injected automatically by Cloudflare (dashboard-managed); don't add the beacon by hand.
 - **Microsoft Clarity** (`v8l2xfpqpy`) loads only through GTM, from a tag guarded by the "Guard | Non-prod hostname" exception so it never runs on preview or local hosts (ADR-018). Never hard-code the Clarity snippet in the site or load it through Zaraz. Containers around Zeffy embeds carry `data-clarity-mask="true"`; keep the Clarity project's masking mode at Balanced or Strict.
 - `public/_headers` allows exactly the endpoints these tools need. Every policy's `connect-src` includes `https://ad.doubleclick.net` for Google Ads conversion pings and `https://stats.g.doubleclick.net` for GA4's Google signals hit; the audit checks each one. Extend the CSP only for an approved tool.
@@ -106,7 +106,7 @@ Account-level sitelinks: Donate, Meet the Inductees, Induction Banquet, Golf Tou
 
 ## Checks
 
-**After a deploy that touches layout or links:** load `/` in a clean browser and confirm exactly one `gtm.js` load, one GA4 page view per navigation, and no CSP "Refused" errors for Google, Cloudflare or Clarity domains.
+**After a deploy that touches layout or links:** load `/` in a clean browser, scroll or wait 4 seconds, and confirm exactly one `gtm.js` load, one GA4 page view per navigation, and no CSP "Refused" errors for Google, Cloudflare or Clarity domains.
 
 **After any GTM publish:** use GTM Preview on `/`, `/donate/`, one inductee page and one event page. Each event fires its tag once with its parameters, nothing fires twice, and nothing fires on a `workers.dev` preview host. The Clarity tag fires once per page on `jrhof.org` and never on a preview host.
 

@@ -114,12 +114,18 @@ const navItems = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    <!-- Google Tag Manager -->
+    <!-- Google Tag Manager, loaded a moment after the page: on the visitor's first
+         scroll, tap, click or key press, when the site tracks an event, or 3.5 seconds
+         after the page finishes loading, whichever comes first. Events pushed to
+         dataLayer before then wait in the queue and GTM sends them when it loads. -->
     <script is:inline>
-      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      (function(w,d,s,l,i){w[l]=w[l]||[];var done=false,ev=['scroll','pointerdown','keydown','touchstart','mousemove'];
+      function load(){if(done)return;done=true;ev.forEach(function(e){w.removeEventListener(e,load,{passive:true});});
+      w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
       j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}
+      w.jrhofLoadGtm=load;ev.forEach(function(e){w.addEventListener(e,load,{passive:true});});
+      if(d.readyState==='complete'){setTimeout(load,3500);}else{w.addEventListener('load',function(){setTimeout(load,3500);});}
       })(window,document,'script','dataLayer','GTM-WGDF4SBN');
     </script>
     <!-- End Google Tag Manager -->
@@ -247,6 +253,7 @@ const navItems = [
       window.dataLayer = window.dataLayer || [];
       window.jrhofTrack = (eventName, params = {}) => {
         window.dataLayer.push({ event: eventName, ...params });
+        window.jrhofLoadGtm?.();
         window.dispatchEvent(new CustomEvent('jrhof:analytics-event', { detail: { eventName, params } }));
       };
 
