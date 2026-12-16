@@ -19,6 +19,8 @@ How jrhof.org runs on Cloudflare: what lives in Git and what lives in the accoun
 | `public/robots.txt` and `public/.well-known/security.txt` (Cloudflare-managed versions are off) | R2 buckets, their custom domain, and the `r2.dev` toggle |
 | Validation scripts and the CI workflow | Web Analytics, Zaraz, secrets, preview access |
 
+Zone readback, December 16, 2026: minimum TLS version 1.2 and SSL/TLS mode Full (strict). Unused DNS records `api`, `cdn`, `calendar`, `drive`, `groups` and `mail` were removed (no Worker, R2 domain or code used them). The Stripe email, Microsoft 365/Teams, Google, Zeffy/SendGrid, Resend and Azure Communication Services mail records stay. DMARC stays at `p=none` with Cloudflare DMARC Management reporting on; move to `quarantine` only after reports show Google Workspace and Zeffy mail pass.
+
 `wrangler.jsonc` deliberately declares no routes or custom domains, so a repository deploy cannot attach, detach, or reroute `jrhof.org`. Domain changes are dashboard operations that need a DNS export and a named rollback owner.
 
 ### Checked-in configuration

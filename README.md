@@ -44,7 +44,7 @@ Students, educators, coding-bootcamp participants, early-career contributors, an
 
 ## Measurement and transactions
 
-Google Tag Manager container `GTM-WGDF4SBN` is the single Google loader. It delivers GA4 (`G-VYQQ5E7ZHM`) and the approved Google Ads tag. Do not add hardcoded Google tags or enable Google measurement tools in Cloudflare Zaraz. Cloudflare Web Analytics remains a separate dashboard-managed observer; Microsoft Clarity loads only through GTM, never on preview hosts (ADR-018 in `docs/DECISIONS.md`).
+Google Tag Manager container `GTM-WGDF4SBN` is the single Google loader, loaded a moment after the page so it doesn't slow the first view (ADR-020). It delivers GA4 (`G-VYQQ5E7ZHM`) and the approved Google Ads tag. Do not add hardcoded Google tags or enable Google measurement tools in Cloudflare Zaraz. Cloudflare Web Analytics remains a separate dashboard-managed observer; Microsoft Clarity loads only through GTM, never on preview hosts (ADR-018 in `docs/DECISIONS.md`).
 
 Donations and banquet registration use **Zeffy** forms embedded on jrhof.org (ADR-017, ADR-019): `/donate/` embeds the Zeffy donation form, and the register page embeds a Zeffy ticketing form once registration is switched to open in `src/data/events.ts`; until then it shows an "opens soon" notice and nothing links to it. Stripe Payment Links and Eventbrite are retired. See [Zeffy operations](docs/operations/ZEFFY.md) and the launch checklist in [Project state](docs/PROJECT_STATE.md#launch-checklist).
 
