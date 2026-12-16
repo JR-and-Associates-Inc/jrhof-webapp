@@ -185,8 +185,13 @@ const cspPolicies = [...headers.matchAll(/^\s+Content-Security-Policy: (.+)$/gm)
 check(cspPolicies.length >= 2, 'Expected the site-wide CSP and at least one page override.');
 for (const policy of cspPolicies) {
   const connectSrc = policy.split(';').map((directive) => directive.trim()).find((directive) => directive.startsWith('connect-src ')) || '';
-  check(new Set(connectSrc.split(/\s+/)).has('https://ad.doubleclick.net'), 'A Content-Security-Policy connect-src is missing https://ad.doubleclick.net.');
+  const connectTokens = new Set(connectSrc.split(/\s+/));
+  check(connectTokens.has('https://ad.doubleclick.net'), 'A Content-Security-Policy connect-src is missing https://ad.doubleclick.net.');
+  // GA4 sends its Google signals collection hit to stats.g.doubleclick.net.
+  check(connectTokens.has('https://stats.g.doubleclick.net'), 'A Content-Security-Policy connect-src is missing https://stats.g.doubleclick.net.');
 }
+// Browsers log an error for Permissions-Policy features they don't recognize.
+check(!/\b(usb|bluetooth)=\(\)/.test(headers), 'Permissions-Policy still lists usb or bluetooth, which browsers reject as unrecognized.');
 for (const previewHost of ['https://jrhof-webapp.jr-and-associates-inc.workers.dev/*', 'https://jrhof-webapp.tmco-consulting.workers.dev/*']) {
   check(headers.includes(previewHost), `_headers is missing the noindex rule for ${previewHost}`);
 }

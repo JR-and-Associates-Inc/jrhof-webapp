@@ -7,7 +7,7 @@ How jrhof.org measures visits and outcomes, which event names the site sends, wh
 - **Google Tag Manager `GTM-WGDF4SBN`** is loaded by `src/components/BaseLayout.astro` and is the only Google loader. GA4 (`G-VYQQ5E7ZHM`) and the Google Ads tag (`AW-17438185594`) are configured inside GTM. Never add `gtag`, GA4 or Ads snippets to the code, and never enable Google tools in Cloudflare Zaraz.
 - **Cloudflare Web Analytics** is injected automatically by Cloudflare (dashboard-managed); don't add the beacon by hand.
 - **Microsoft Clarity** (`v8l2xfpqpy`) loads only through GTM, from a tag guarded by the "Guard | Non-prod hostname" exception so it never runs on preview or local hosts (ADR-018). Never hard-code the Clarity snippet in the site or load it through Zaraz. Containers around Zeffy embeds carry `data-clarity-mask="true"`; keep the Clarity project's masking mode at Balanced or Strict.
-- `public/_headers` allows exactly the endpoints these tools need. Every policy's `connect-src` includes `https://ad.doubleclick.net` for Google Ads conversion pings; the audit checks each one. Extend the CSP only for an approved tool.
+- `public/_headers` allows exactly the endpoints these tools need. Every policy's `connect-src` includes `https://ad.doubleclick.net` for Google Ads conversion pings and `https://stats.g.doubleclick.net` for GA4's Google signals hit; the audit checks each one. Extend the CSP only for an approved tool.
 
 ## Event names the site sends
 
