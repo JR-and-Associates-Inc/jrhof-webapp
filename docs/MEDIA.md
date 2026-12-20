@@ -75,6 +75,18 @@ Commit only the manifest and data changes, never `media-sources/` or `.local-med
 
 Validation fails if a verified inductee has no manifest record, or if a manifest record has no verified inductee. Pending or identity-blocked people keep the shared placeholder, and no R2 key is minted for them.
 
+## Replace a published portrait
+
+Published keys are immutable, so a better photo of someone who already has a portrait goes up under a new revision folder (`inductees/portraits/v1/<slug>/r2/`, then `r3/`) and the old objects stay as they are.
+
+1. **Place the new original** in `content/Photos/` and point the record's `portrait_source` and `portrait_output_filename` at it. Keep the original in Drive too.
+2. **Re-encode only those people:**
+   ```bash
+   npm run portraits -- generate --replace --slug <canonical_slug>[,<canonical_slug>…]
+   ```
+   The script prints the new profile URL for each one. Set that as the record's `portrait_url`.
+3. **Upload and verify remotely** (requires maintainer approval), with the same `--slug` list as in [Add an inductee portrait](#add-an-inductee-portrait), then run `npm run verify`.
+
 ## Logos and site icons
 
 The header, footer and site icons use the vector masters from the brand kit: `public/images/jrhof-emblem.svg` (the diamond emblem) and `public/images/chsbua-logo.svg` (the CHSBUA supporter mark, owned by CHSBUA). The favicons and Apple/Android icons in `public/` are rendered from the emblem on the cream tile with the navy edge. Replace a logo by swapping its vector file, not by adding a low-resolution bitmap; regenerate the icons when the emblem changes.

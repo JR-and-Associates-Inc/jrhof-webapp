@@ -19,14 +19,18 @@
 //
 // Published v1 keys are immutable, so `generate` always carries existing manifest
 // records and the shared placeholder forward unchanged and only encodes newly
-// verified inductees; `upload` refuses any key that is already live. Replacing a
-// published portrait needs a new key version, which this script does not do.
+// verified inductees; `upload` refuses any key that is already live.
+// To replace a published portrait, point the record's `portrait_source` at the
+// new original and run `generate --replace --slug a,b`: it re-encodes only those
+// inductees under a new revision folder (`<slug>/r2/`, then `r3/`, …), so the
+// old objects stay untouched and the new ones get fresh immutable keys.
 // `--slug a,b` narrows generate/verify/upload to specific inductees.
 // After generating, set each new inductee's `portrait_url` to its profile URL;
 // scripts/validate-foundation.mjs checks that it matches this manifest.
 //
 // Usage:
 //   node scripts/optimize-inductee-portraits.mjs generate [--slug a,b]
+//   node scripts/optimize-inductee-portraits.mjs generate --replace --slug a,b
 //   node scripts/optimize-inductee-portraits.mjs verify-local [--slug a,b]
 //   node scripts/optimize-inductee-portraits.mjs upload --apply --slug a,b
 //   node scripts/optimize-inductee-portraits.mjs verify-remote [--slug a,b] [--origin https://media.jrhof.org]
@@ -164,6 +168,8 @@ async function generate() {
     .sort((a, b) => a.canonical_slug.localeCompare(b.canonical_slug));
 
   const only = slugFilter();
+  const replace = process.argv.includes('--replace');
+  if (replace && !only) throw new Error('--replace needs --slug a,b naming the portraits to re-publish.');
   const previous = await readManifest();
   const previousRecords = new Map((previous?.records || []).map((record) => [record.stableId, record]));
   if (only) {
@@ -177,10 +183,13 @@ async function generate() {
   for (const record of verified) {
     const carried = previousRecords.get(record.stable_id);
     const selected = !only || only.has(record.canonical_slug);
-    if (carried) {
+    if (carried && !(replace && selected)) {
       manifestRecords.push(carried);
       continue;
     }
+    // A replacement gets the next revision so its keys never collide with a published object.
+    const revision = carried ? (carried.revision || 1) + 1 : 1;
+    const revisionPath = revision > 1 ? `/r${revision}` : '';
     const source = selected ? await resolveSource(record) : null;
     if (!source) {
       if (selected && only) throw new Error(`No source photo for ${record.canonical_slug}; expected ${record.portrait_source || 'content/Photos/<Name>.jpg'}`);
@@ -190,8 +199,8 @@ async function generate() {
     const sourceSha256 = await sha256File(source.absolutePath);
     const variants = {};
     for (const [name, config] of Object.entries(pipeline)) {
-      const key = `${prefix}/${record.canonical_slug}/${name}.webp`;
-      const localPath = `${localRoot}/portraits/${objectVersion}/${record.canonical_slug}/${name}.webp`;
+      const key = `${prefix}/${record.canonical_slug}${revisionPath}/${name}.webp`;
+      const localPath = `${localRoot}/portraits/${objectVersion}/${record.canonical_slug}${revisionPath}/${name}.webp`;
       const result = await encodeVariant(source.absolutePath, config, path.join(root, localPath));
       variants[name] = {
         localPath,
@@ -212,9 +221,13 @@ async function generate() {
       inductionYear: record.induction_year,
       portraitStatus: record.portrait_status,
       livePortraitUrl: record.portrait_url,
+      ...(revision > 1 ? { revision } : {}),
       source: { path: source.relPath, sha256: sourceSha256 },
       variants,
     });
+    if (replace && record.portrait_url !== variants.profile.publicUrl) {
+      console.log(`Set portrait_url for ${record.canonical_slug} to ${variants.profile.publicUrl}`);
+    }
   }
 
   // The shared placeholder is published once under an immutable key and always carried forward.
@@ -444,6 +457,6 @@ if (command === 'generate') {
 } else if (command === 'verify-remote') {
   await verifyRemote();
 } else {
-  console.error('Usage: node scripts/optimize-inductee-portraits.mjs <generate [--slug a,b]|verify-local [--slug a,b]|upload --apply --slug a,b|verify-remote [--slug a,b] [--origin https://media.jrhof.org]>');
+  console.error('Usage: node scripts/optimize-inductee-portraits.mjs <generate [--replace] [--slug a,b]|verify-local [--slug a,b]|upload --apply --slug a,b|verify-remote [--slug a,b] [--origin https://media.jrhof.org]>');
   process.exitCode = 1;
 }
