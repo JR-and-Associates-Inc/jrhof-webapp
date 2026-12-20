@@ -110,11 +110,12 @@ function selectedObjects(manifest, only) {
 }
 
 // Resolve the controlled original from the gitignored content/Photos/ folder.
-async function resolveSource(record) {
-  const candidates = [
-    record.source_provenance?.original_portrait,
-    record.portrait_source,
-  ].filter(Boolean);
+// A replacement reads the new `portrait_source` first, not the first-migration original.
+async function resolveSource(record, preferPortraitSource = false) {
+  const candidates = (preferPortraitSource
+    ? [record.portrait_source, record.source_provenance?.original_portrait]
+    : [record.source_provenance?.original_portrait, record.portrait_source]
+  ).filter(Boolean);
   for (const candidate of candidates) {
     const absolutePath = path.join(root, candidate);
     if (await fileExists(absolutePath)) return { relPath: candidate, absolutePath };
@@ -190,7 +191,7 @@ async function generate() {
     // A replacement gets the next revision so its keys never collide with a published object.
     const revision = carried ? (carried.revision || 1) + 1 : 1;
     const revisionPath = revision > 1 ? `/r${revision}` : '';
-    const source = selected ? await resolveSource(record) : null;
+    const source = selected ? await resolveSource(record, replace && Boolean(carried)) : null;
     if (!source) {
       if (selected && only) throw new Error(`No source photo for ${record.canonical_slug}; expected ${record.portrait_source || 'content/Photos/<Name>.jpg'}`);
       missingSources.push({ slug: record.canonical_slug, portraitUrl: record.portrait_url });
