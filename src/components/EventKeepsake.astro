@@ -141,6 +141,7 @@ const correctionUrl = `mailto:${site.contactEmail}?subject=${encodeURIComponent(
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const viewer = document.querySelector<HTMLDialogElement>('.page-viewer')!;
   const viewerPages = viewer.querySelector<HTMLElement>('.viewer-pages')!;
+  const touchFirst = matchMedia('(pointer: coarse)').matches;
   const goTo = new Map<string, (index: number) => void>();
 
   for (const box of document.querySelectorAll<HTMLElement>('.book')) {
@@ -160,6 +161,7 @@ const correctionUrl = `mailto:${site.contactEmail}?subject=${encodeURIComponent(
       minWidth: 240, maxWidth: width, minHeight: Math.round(240 * height / width), maxHeight: height,
       showCover: true, usePortrait: true, mobileScrollSupport: true,
       maxShadowOpacity: 0.4, flippingTime: reducedMotion ? 1 : 700,
+      useMouseEvents: !touchFirst,
     });
     flip.loadFromHTML(pages);
 
@@ -170,7 +172,14 @@ const correctionUrl = `mailto:${site.contactEmail}?subject=${encodeURIComponent(
       const left = index % 2 ? index : index - 1;
       return [left, left + 1].filter((page) => page < pages.length);
     };
+    // A closed book fills half of its spread, so slide the cover to the middle.
+    const center = () => {
+      const closed = flip.getOrientation() === 'landscape' && visible().length === 1;
+      box.style.transform = closed ? `translateX(${flip.getCurrentPageIndex() === 0 ? -25 : 25}%)` : '';
+    };
+    center();
     const update = () => {
+      center();
       const shown = visible();
       const last = shown[shown.length - 1];
       title.textContent = shown.map((page) => pages[page].dataset.title).join(' · ');
@@ -209,6 +218,24 @@ const correctionUrl = `mailto:${site.contactEmail}?subject=${encodeURIComponent(
       viewer.showModal();
       viewerPages.scrollTo(0, 0);
     });
+    // page-flip only accepts flicks under a quarter second, so touch screens get
+    // their own: swipe at any speed, or tap the left or right side of the book.
+    if (touchFirst) {
+      let start: Touch | undefined;
+      box.addEventListener('touchstart', (event) => { start = event.touches.length === 1 ? event.touches[0] : undefined; }, { passive: true });
+      box.addEventListener('touchend', (event) => {
+        if (!start) return;
+        const x = event.changedTouches[0].clientX - start.clientX;
+        const y = event.changedTouches[0].clientY - start.clientY;
+        start = undefined;
+        if (Math.abs(x) < 40 || Math.abs(x) < Math.abs(y) * 1.5) return;
+        if (x < 0) flip.flipNext(); else flip.flipPrev();
+      }, { passive: true });
+      box.addEventListener('click', (event) => {
+        const { left, width: boxWidth } = box.getBoundingClientRect();
+        if (event.clientX > left + boxWidth / 2) flip.flipNext(); else flip.flipPrev();
+      });
+    }
     box.addEventListener('keydown', (event) => {
       if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
       event.preventDefault();
@@ -245,7 +272,7 @@ const correctionUrl = `mailto:${site.contactEmail}?subject=${encodeURIComponent(
   .honoree q { color: var(--navy); font: italic 700 1rem/1.4 Georgia, serif; }
   .honoree em { margin-top: auto; padding-top: .3rem; color: var(--blue); font-style: normal; font-weight: 800; }
 
-  .book-panel { min-width: 0; padding: clamp(1.4rem, 3.5vw, 2.4rem) clamp(.75rem, 3vw, 2rem); scroll-margin-top: 1rem; color: white; border-radius: 18px; background: var(--navy); }
+  .book-panel { min-width: 0; overflow: clip; padding: clamp(1.4rem, 3.5vw, 2.4rem) clamp(.75rem, 3vw, 2rem); scroll-margin-top: 1rem; color: white; border-radius: 18px; background: var(--navy); }
   .book-heading { max-width: 46rem; margin: 0 auto clamp(1.2rem, 3vw, 1.8rem); text-align: center; }
   .book-heading .kicker { margin: 0; color: #f3ce87; }
   .book-heading h2 { margin: .25rem 0 .5rem; color: white; font-size: clamp(1.75rem, 3.2vw, 2.35rem); letter-spacing: -.015em; }
@@ -254,7 +281,7 @@ const correctionUrl = `mailto:${site.contactEmail}?subject=${encodeURIComponent(
   .book:focus-visible { outline: 3px solid var(--gold); outline-offset: 6px; }
   .book-page { flex: 0 0 min(78%, 420px); overflow: hidden; aspect-ratio: var(--page-ratio); scroll-snap-align: center; background: #fbf7ec; }
   .book-page img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; }
-  .book.is-flipbook { display: block; overflow: visible; }
+  .book.is-flipbook { display: block; overflow: visible; touch-action: pan-y pinch-zoom; transition: transform .35s ease; }
   .is-flipbook .book-page { aspect-ratio: auto; }
   .book-back { padding: 2rem; color: var(--gold-soft); text-align: center; border: 10px solid #0d4a75; background: #0a2946; }
   .book-back p { display: grid; height: 100%; margin: 0; place-content: center; font: 700 clamp(1.1rem, 2.2vw, 1.5rem)/1.3 Georgia, serif; }
@@ -294,6 +321,7 @@ const correctionUrl = `mailto:${site.contactEmail}?subject=${encodeURIComponent(
   .viewer-pages { display: flex; gap: 4px; align-items: flex-start; max-height: calc(94dvh - 3.75rem); overflow: auto; }
   .viewer-pages :global(img) { flex: none; width: auto; max-width: none; height: auto; margin-inline: auto; }
 
+  @media (prefers-reduced-motion: reduce) { .book.is-flipbook { transition: none; } }
   @media (max-width: 760px) {
     .honorees { grid-template-columns: 1fr; }
     .honoree { flex-direction: row; }
