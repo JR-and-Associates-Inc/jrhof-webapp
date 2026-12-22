@@ -26,7 +26,7 @@
     "pendingRecords": 31,
     "objectsPlanned": 245
   },
-  "generatedBytes": 13729042,
+  "generatedBytes": 14140220,
   "placeholder": {
     "sourceUrl": "/images/inductees/missing_inductee.webp",
     "localPath": ".local-media/inductees/placeholders/v1/missing-inductee.webp",
@@ -376,31 +376,32 @@
       "displayName": "Bob Ottewill",
       "inductionYear": 2006,
       "portraitStatus": "verified_candidate",
-      "livePortraitUrl": "/images/inductees/Bob_Ottewill.jpg",
+      "livePortraitUrl": "https://media.jrhof.org/inductees/portraits/v1/bob_ottewill/profile.webp",
+      "revision": 2,
       "source": {
-        "path": "content/Photos/Bob_Ottewill.jpg",
-        "sha256": "a06b3e9a60861b9b1325aa848417284dcedefb2012c5ee89f5d9cc01cabfe69a"
+        "path": "content/Photos/Bob_Ottewill_2026-12.jpg",
+        "sha256": "d2b733d9ca9314ac089fe80534c8d75568d9cc7ae8d2480255607712d128d75e"
       },
       "variants": {
         "profile": {
-          "localPath": ".local-media/inductees/portraits/v1/bob_ottewill/profile.webp",
-          "key": "inductees/portraits/v1/bob_ottewill/profile.webp",
-          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/bob_ottewill/profile.webp",
-          "width": 188,
-          "height": 219,
-          "bytes": 8618,
-          "sha256": "834132e26ab71aabf4b0e4e3434692975ae3962fa42fe9bce4c2d535dde55dce",
+          "localPath": ".local-media/inductees/portraits/v1/bob_ottewill/r2/profile.webp",
+          "key": "inductees/portraits/v1/bob_ottewill/r2/profile.webp",
+          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/bob_ottewill/r2/profile.webp",
+          "width": 960,
+          "height": 1119,
+          "bytes": 143932,
+          "sha256": "f2f1890386885077c2f4f076c05c666ae3a49c446de59fb8deba67b1577b5098",
           "contentType": "image/webp",
           "cacheControl": "public, max-age=31536000, immutable"
         },
         "card": {
-          "localPath": ".local-media/inductees/portraits/v1/bob_ottewill/card.webp",
-          "key": "inductees/portraits/v1/bob_ottewill/card.webp",
-          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/bob_ottewill/card.webp",
-          "width": 188,
-          "height": 219,
-          "bytes": 6496,
-          "sha256": "1692b78c640adffb3143b78e0b87f932e23262677ffc9557412bf84003b048d2",
+          "localPath": ".local-media/inductees/portraits/v1/bob_ottewill/r2/card.webp",
+          "key": "inductees/portraits/v1/bob_ottewill/r2/card.webp",
+          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/bob_ottewill/r2/card.webp",
+          "width": 400,
+          "height": 466,
+          "bytes": 22844,
+          "sha256": "f2cbbe6624e906cc013fe47ca4faa1460705c0ae214a3158b132a22e4ae67b30",
           "contentType": "image/webp",
           "cacheControl": "public, max-age=31536000, immutable"
         }
@@ -1288,31 +1289,32 @@
       "displayName": "Ed Underwood",
       "inductionYear": 1997,
       "portraitStatus": "verified_candidate",
-      "livePortraitUrl": "/images/inductees/Ed_Underwood.jpg",
+      "livePortraitUrl": "https://media.jrhof.org/inductees/portraits/v1/ed_underwood/profile.webp",
+      "revision": 2,
       "source": {
-        "path": "content/Photos/Ed_Underwood.jpg",
-        "sha256": "b708e22af9f5de143fe259f5e7699365d466648cd9711026dcecadd1e7d051c7"
+        "path": "content/Photos/Ed_Underwood_2026-12.jpg",
+        "sha256": "35ae13ae098a1fa4d3647012cc7d4724dcb18e7b592369234781e58c17a2ed75"
       },
       "variants": {
         "profile": {
-          "localPath": ".local-media/inductees/portraits/v1/ed_underwood/profile.webp",
-          "key": "inductees/portraits/v1/ed_underwood/profile.webp",
-          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/ed_underwood/profile.webp",
+          "localPath": ".local-media/inductees/portraits/v1/ed_underwood/r2/profile.webp",
+          "key": "inductees/portraits/v1/ed_underwood/r2/profile.webp",
+          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/ed_underwood/r2/profile.webp",
           "width": 249,
           "height": 332,
-          "bytes": 8886,
-          "sha256": "81a470bb17a36f5a1ec587215617f320534fed3dc7810e5665e40e3b5da48e4b",
+          "bytes": 15980,
+          "sha256": "4f19aed9c5d15673f71cef642739c70282e30260534bf4f2f53f6ca49c82bb3b",
           "contentType": "image/webp",
           "cacheControl": "public, max-age=31536000, immutable"
         },
         "card": {
-          "localPath": ".local-media/inductees/portraits/v1/ed_underwood/card.webp",
-          "key": "inductees/portraits/v1/ed_underwood/card.webp",
-          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/ed_underwood/card.webp",
+          "localPath": ".local-media/inductees/portraits/v1/ed_underwood/r2/card.webp",
+          "key": "inductees/portraits/v1/ed_underwood/r2/card.webp",
+          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/ed_underwood/r2/card.webp",
           "width": 249,
           "height": 332,
-          "bytes": 6188,
-          "sha256": "3d98b46ad00d6878ee6d5692501d7dd1874320e8b213dd1c3703f47c59c141f5",
+          "bytes": 11932,
+          "sha256": "17fba30d6109c9fb237267d1ae9f11caf8bfc741711dc441375e1fdad4bd623f",
           "contentType": "image/webp",
           "cacheControl": "public, max-age=31536000, immutable"
         }
@@ -1361,31 +1363,32 @@
       "displayName": "Ernie Kozacek",
       "inductionYear": 2006,
       "portraitStatus": "verified_candidate",
-      "livePortraitUrl": "/images/inductees/Ernie_Kozacek.jpg",
+      "livePortraitUrl": "https://media.jrhof.org/inductees/portraits/v1/ernie_kozacek/profile.webp",
+      "revision": 2,
       "source": {
-        "path": "content/Photos/Ernie_Kozacek.jpg",
-        "sha256": "0a7e54bc2caf90eacd6c5c04894ade70614b9134cf8d514e1b4ff0964ff129bb"
+        "path": "content/Photos/Ernie_Kozacek_2026-12.jpg",
+        "sha256": "31bb0c66a32a29f25abd39997f77eb0c7c358529fd5cfa426d267546acbbbb53"
       },
       "variants": {
         "profile": {
-          "localPath": ".local-media/inductees/portraits/v1/ernie_kozacek/profile.webp",
-          "key": "inductees/portraits/v1/ernie_kozacek/profile.webp",
-          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/ernie_kozacek/profile.webp",
-          "width": 650,
-          "height": 918,
-          "bytes": 54176,
-          "sha256": "1f00829b69e0d090dd3a157c7a2f94a6629f9e7ee597479d7c4351c64b4b783f",
+          "localPath": ".local-media/inductees/portraits/v1/ernie_kozacek/r2/profile.webp",
+          "key": "inductees/portraits/v1/ernie_kozacek/r2/profile.webp",
+          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/ernie_kozacek/r2/profile.webp",
+          "width": 960,
+          "height": 1356,
+          "bytes": 99714,
+          "sha256": "c2dede8a416e737ffa2579fd2cfe4c1dc38146f0d73ffa5101c739707d20705f",
           "contentType": "image/webp",
           "cacheControl": "public, max-age=31536000, immutable"
         },
         "card": {
-          "localPath": ".local-media/inductees/portraits/v1/ernie_kozacek/card.webp",
-          "key": "inductees/portraits/v1/ernie_kozacek/card.webp",
-          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/ernie_kozacek/card.webp",
+          "localPath": ".local-media/inductees/portraits/v1/ernie_kozacek/r2/card.webp",
+          "key": "inductees/portraits/v1/ernie_kozacek/r2/card.webp",
+          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/ernie_kozacek/r2/card.webp",
           "width": 400,
           "height": 565,
-          "bytes": 14582,
-          "sha256": "14fc17dfd097cd18d228957985ed20073d1d2724f5d4342c7c5c5681e65c1571",
+          "bytes": 21182,
+          "sha256": "a16ba760895c3dcf534a617a17ef12f4dcdc10e707ace5d23829e7748e7d13b0",
           "contentType": "image/webp",
           "cacheControl": "public, max-age=31536000, immutable"
         }
@@ -2419,31 +2422,32 @@
       "displayName": "Joseph Massaro",
       "inductionYear": 2006,
       "portraitStatus": "verified_candidate",
-      "livePortraitUrl": "/images/inductees/Joseph_Massaro.jpg",
+      "livePortraitUrl": "https://media.jrhof.org/inductees/portraits/v1/joseph_massaro/profile.webp",
+      "revision": 2,
       "source": {
-        "path": "content/Photos/Joseph_Massaro.jpg",
-        "sha256": "aebe61892b91d70e509d56521e203e3f22afcae1d499b2ff22eb9420f1a7b989"
+        "path": "content/Photos/Joseph_Massaro_2026-12.jpg",
+        "sha256": "3ee004b1679c5c789cbae85fb946e08dc307cdcb33edf133f64eb5babbc980e5"
       },
       "variants": {
         "profile": {
-          "localPath": ".local-media/inductees/portraits/v1/joseph_massaro/profile.webp",
-          "key": "inductees/portraits/v1/joseph_massaro/profile.webp",
-          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/joseph_massaro/profile.webp",
-          "width": 520,
-          "height": 612,
-          "bytes": 35406,
-          "sha256": "0e9982608b69f2b7d27dc6c29f0eca6270811258bc6d825e7d4247d1511e4e66",
+          "localPath": ".local-media/inductees/portraits/v1/joseph_massaro/r2/profile.webp",
+          "key": "inductees/portraits/v1/joseph_massaro/r2/profile.webp",
+          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/joseph_massaro/r2/profile.webp",
+          "width": 960,
+          "height": 1129,
+          "bytes": 80926,
+          "sha256": "30f6062901db0fee6988658ab99841775dac6202696cf85b5fac5b1546b367e3",
           "contentType": "image/webp",
           "cacheControl": "public, max-age=31536000, immutable"
         },
         "card": {
-          "localPath": ".local-media/inductees/portraits/v1/joseph_massaro/card.webp",
-          "key": "inductees/portraits/v1/joseph_massaro/card.webp",
-          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/joseph_massaro/card.webp",
+          "localPath": ".local-media/inductees/portraits/v1/joseph_massaro/r2/card.webp",
+          "key": "inductees/portraits/v1/joseph_massaro/r2/card.webp",
+          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/joseph_massaro/r2/card.webp",
           "width": 400,
           "height": 471,
-          "bytes": 15044,
-          "sha256": "e36db2d0956bb64fbfc2e95b64e287e77c5618597309b5949b54ca984f8bb8c3",
+          "bytes": 18454,
+          "sha256": "5b3b2619f92e0846a366b23bc722e7345dca9ae23930c57a32f83121a2ff1caf",
           "contentType": "image/webp",
           "cacheControl": "public, max-age=31536000, immutable"
         }
@@ -3368,31 +3372,32 @@
       "displayName": "Rich Czernicki",
       "inductionYear": 2008,
       "portraitStatus": "verified_candidate",
-      "livePortraitUrl": "/images/inductees/Rich_Czernicki.jpg",
+      "livePortraitUrl": "https://media.jrhof.org/inductees/portraits/v1/rich_czernicki/profile.webp",
+      "revision": 2,
       "source": {
-        "path": "content/Photos/Rich_Czernicki.jpg",
-        "sha256": "04851772c1afd56f2244fb8910418084feeea967c202b4902b3c359b9cbf9374"
+        "path": "content/Photos/Richard_Czernicki_2026-12.jpg",
+        "sha256": "29f94a6660b874f3726cb72edb8ef75f02f2321187522a40057a00254945afe7"
       },
       "variants": {
         "profile": {
-          "localPath": ".local-media/inductees/portraits/v1/rich_czernicki/profile.webp",
-          "key": "inductees/portraits/v1/rich_czernicki/profile.webp",
-          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/rich_czernicki/profile.webp",
-          "width": 482,
-          "height": 631,
-          "bytes": 58726,
-          "sha256": "7223d02b3654520e737da6843faa8fcc9f818a026ad4a1a03f1950b2637088bc",
+          "localPath": ".local-media/inductees/portraits/v1/rich_czernicki/r2/profile.webp",
+          "key": "inductees/portraits/v1/rich_czernicki/r2/profile.webp",
+          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/rich_czernicki/r2/profile.webp",
+          "width": 960,
+          "height": 1257,
+          "bytes": 115438,
+          "sha256": "836dd977aa8e2ab8787670cb86f160d99545fb37776e157f1462720879ff1601",
           "contentType": "image/webp",
           "cacheControl": "public, max-age=31536000, immutable"
         },
         "card": {
-          "localPath": ".local-media/inductees/portraits/v1/rich_czernicki/card.webp",
-          "key": "inductees/portraits/v1/rich_czernicki/card.webp",
-          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/rich_czernicki/card.webp",
+          "localPath": ".local-media/inductees/portraits/v1/rich_czernicki/r2/card.webp",
+          "key": "inductees/portraits/v1/rich_czernicki/r2/card.webp",
+          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/rich_czernicki/r2/card.webp",
           "width": 400,
           "height": 524,
-          "bytes": 25748,
-          "sha256": "2ed61f0088595c0d703c79ca8672acf19e14c3e76deac4a307c2d64d34ba7f3f",
+          "bytes": 25442,
+          "sha256": "4ce2496df3ded78f1b72e5f4c9af8344a1795055529b1c5cc6edcd7ec6ba2779",
           "contentType": "image/webp",
           "cacheControl": "public, max-age=31536000, immutable"
         }
@@ -3441,31 +3446,32 @@
       "displayName": "Richard Fanning",
       "inductionYear": 2007,
       "portraitStatus": "verified_candidate",
-      "livePortraitUrl": "/images/inductees/Richard_Fanning.jpg",
+      "livePortraitUrl": "https://media.jrhof.org/inductees/portraits/v1/richard_fanning/profile.webp",
+      "revision": 2,
       "source": {
-        "path": "content/Photos/Richard_Fanning.jpg",
-        "sha256": "03874f3f5631b38385861cf426052ca72ede211ccc3b583d1650777c8ab9eee4"
+        "path": "content/Photos/Dick_Fanning_2026-12.jpg",
+        "sha256": "360ea3dbf7356fb142d80e50f45f6824a0a709f687434eb1c26d37d1ad9339c5"
       },
       "variants": {
         "profile": {
-          "localPath": ".local-media/inductees/portraits/v1/richard_fanning/profile.webp",
-          "key": "inductees/portraits/v1/richard_fanning/profile.webp",
-          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/richard_fanning/profile.webp",
-          "width": 724,
-          "height": 1132,
-          "bytes": 141072,
-          "sha256": "f37e031138e89abe44baddfa9497a564ebfb0fdad689c6cd50bb287904283d22",
+          "localPath": ".local-media/inductees/portraits/v1/richard_fanning/r2/profile.webp",
+          "key": "inductees/portraits/v1/richard_fanning/r2/profile.webp",
+          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/richard_fanning/r2/profile.webp",
+          "width": 960,
+          "height": 1200,
+          "bytes": 136814,
+          "sha256": "4034384ebf262ded1b6dcf0602a72f36a1100ea73bf18785c67674891a1f44f3",
           "contentType": "image/webp",
           "cacheControl": "public, max-age=31536000, immutable"
         },
         "card": {
-          "localPath": ".local-media/inductees/portraits/v1/richard_fanning/card.webp",
-          "key": "inductees/portraits/v1/richard_fanning/card.webp",
-          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/richard_fanning/card.webp",
+          "localPath": ".local-media/inductees/portraits/v1/richard_fanning/r2/card.webp",
+          "key": "inductees/portraits/v1/richard_fanning/r2/card.webp",
+          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/richard_fanning/r2/card.webp",
           "width": 400,
-          "height": 625,
-          "bytes": 25820,
-          "sha256": "f7d81ade805666bd6059f0aee113a57aa3571eee0e41ea5f2b8f569ffcb04f2f",
+          "height": 500,
+          "bytes": 26724,
+          "sha256": "da1e5cbee7e236682bb104cb01120b008327a71f306f4644cafe9209c2870927",
           "contentType": "image/webp",
           "cacheControl": "public, max-age=31536000, immutable"
         }
@@ -3587,31 +3593,32 @@
       "displayName": "Robert Blaser",
       "inductionYear": 2007,
       "portraitStatus": "verified_candidate",
-      "livePortraitUrl": "/images/inductees/Robert_Blaser.jpg",
+      "livePortraitUrl": "https://media.jrhof.org/inductees/portraits/v1/robert_blaser/profile.webp",
+      "revision": 2,
       "source": {
-        "path": "content/Photos/Robert_Blaser.jpg",
-        "sha256": "c0c10b572f94bb90d430d7bae263a9590a04f26c8cc43172a60e8a8c7fdf5a3e"
+        "path": "content/Photos/Bob_Blaser_2026-12.jpg",
+        "sha256": "bec2eadd4b15d1f6a14194c0cde99acd07f7dead39aef48c33b0ce4613710da1"
       },
       "variants": {
         "profile": {
-          "localPath": ".local-media/inductees/portraits/v1/robert_blaser/profile.webp",
-          "key": "inductees/portraits/v1/robert_blaser/profile.webp",
-          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/robert_blaser/profile.webp",
-          "width": 779,
-          "height": 1175,
-          "bytes": 150176,
-          "sha256": "9a5deac8e5ae9b411cf6cef5c079b88885038abd3b69a8de7d363a7125c9037a",
+          "localPath": ".local-media/inductees/portraits/v1/robert_blaser/r2/profile.webp",
+          "key": "inductees/portraits/v1/robert_blaser/r2/profile.webp",
+          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/robert_blaser/r2/profile.webp",
+          "width": 960,
+          "height": 1448,
+          "bytes": 144478,
+          "sha256": "389e54ccd28c3da9ff5dcffd7d2c8636c0d5bf7335390bc758f5c9297453904c",
           "contentType": "image/webp",
           "cacheControl": "public, max-age=31536000, immutable"
         },
         "card": {
-          "localPath": ".local-media/inductees/portraits/v1/robert_blaser/card.webp",
-          "key": "inductees/portraits/v1/robert_blaser/card.webp",
-          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/robert_blaser/card.webp",
+          "localPath": ".local-media/inductees/portraits/v1/robert_blaser/r2/card.webp",
+          "key": "inductees/portraits/v1/robert_blaser/r2/card.webp",
+          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/robert_blaser/r2/card.webp",
           "width": 400,
           "height": 603,
-          "bytes": 19564,
-          "sha256": "d0d5bff393a382490788923d94168d73edc88242f2ef0fa3fa599e6d61ed20a6",
+          "bytes": 30308,
+          "sha256": "afd2df4715fd419e34690919d308024245ea5aa30b1931446a32e9250db5f465",
           "contentType": "image/webp",
           "cacheControl": "public, max-age=31536000, immutable"
         }
@@ -4172,31 +4179,32 @@
       "displayName": "Thomas Severtson",
       "inductionYear": 2009,
       "portraitStatus": "verified_candidate",
-      "livePortraitUrl": "/images/inductees/Thomas_Severtson.jpg",
+      "livePortraitUrl": "https://media.jrhof.org/inductees/portraits/v1/thomas_severtson/profile.webp",
+      "revision": 2,
       "source": {
-        "path": "content/Photos/Thomas_Severtson.jpg",
-        "sha256": "a83a8a5eda6dcd1aa1d40bb38718d4f17ffe7bcd4fa937b82ffc822b9f7715a3"
+        "path": "content/Photos/Thomas_Severtson_2026-12.jpg",
+        "sha256": "dbba137ea2b1597b97c36309e2656fbea129a039c4d60af18f8bffe932f4dd13"
       },
       "variants": {
         "profile": {
-          "localPath": ".local-media/inductees/portraits/v1/thomas_severtson/profile.webp",
-          "key": "inductees/portraits/v1/thomas_severtson/profile.webp",
-          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/thomas_severtson/profile.webp",
-          "width": 397,
-          "height": 504,
-          "bytes": 32988,
-          "sha256": "83f761d73263bfd20e4d583d60b0e8d6b376080dc4fa03a9d7ff38143a00e9a5",
+          "localPath": ".local-media/inductees/portraits/v1/thomas_severtson/r2/profile.webp",
+          "key": "inductees/portraits/v1/thomas_severtson/r2/profile.webp",
+          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/thomas_severtson/r2/profile.webp",
+          "width": 960,
+          "height": 1217,
+          "bytes": 120752,
+          "sha256": "13e422de42a45dd132ce2a1454c60663fefcac7ed4df53e8e31c7759a06578fe",
           "contentType": "image/webp",
           "cacheControl": "public, max-age=31536000, immutable"
         },
         "card": {
-          "localPath": ".local-media/inductees/portraits/v1/thomas_severtson/card.webp",
-          "key": "inductees/portraits/v1/thomas_severtson/card.webp",
-          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/thomas_severtson/card.webp",
-          "width": 397,
-          "height": 504,
-          "bytes": 22194,
-          "sha256": "9dedd95d4b27e023237765e73f91d069a06485b39a0e14d2dfe367855511f52d",
+          "localPath": ".local-media/inductees/portraits/v1/thomas_severtson/r2/card.webp",
+          "key": "inductees/portraits/v1/thomas_severtson/r2/card.webp",
+          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/thomas_severtson/r2/card.webp",
+          "width": 400,
+          "height": 507,
+          "bytes": 21942,
+          "sha256": "e4923a3af489fc749fd7256030e1eeb92327b28c03b2de6a757ed4771e0fdbcb",
           "contentType": "image/webp",
           "cacheControl": "public, max-age=31536000, immutable"
         }
