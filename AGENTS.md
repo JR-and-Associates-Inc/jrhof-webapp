@@ -44,6 +44,7 @@ Never do these without explicit approval from the maintainer in the conversation
 - **Static Astro site.** `output: 'static'` and `trailingSlash: 'always'`, so internal links end in `/`. Cloudflare Workers Static Assets serves `dist/` through the Worker `jrhof-webapp` (JR and Associates Cloudflare account). No server code, database, or runtime secret. `wrangler.jsonc` has no routes; its `previews` block enables branch previews.
 - **Data-driven pages.**
   - `src/data/events.ts`: one record per event, rendered by `src/pages/events/[eventType]/[slug].astro`, and read by the homepage, `/events/`, the program pages and the archive. See `docs/events-architecture.md`.
+  - `src/data/keepsakes/`: scanned programs and scrapbooks shown as page-turning books on an event page (`EventKeepsake.astro`); an event opts in with `keepsake`.
   - `src/data/inductees.json`: the hand-maintained inductee roster, rendered by `src/pages/inductees/[slug].astro`. See `docs/CONTENT_MODEL.md`. An event's `inductees` names must exactly match a `display_name` there.
   - `src/data/registrations.ts`: banquet prices, meals, limits and dates shown on the event and register pages. They must match the Zeffy campaign.
 - **Shared components.** `BaseLayout.astro` (header, footer, metadata, GTM), `EventPhotoCard.astro`, `FeaturedEvent.astro`, `EventsClosing.astro`, `ZeffyEmbed.astro` (eager or `lazy`), `NewsletterSignup.astro`, `VenueLocation.astro`. Gallery cover photos are chosen in `src/data/galleries/covers.ts`.

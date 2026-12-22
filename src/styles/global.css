@@ -43,7 +43,8 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+/* Stops Safari enlarging paragraph text when an iPhone is turned sideways. */
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { margin: 0; min-height: 100vh; background: var(--page-overlay) url('/images/diamond_bg.webp') center top / cover fixed no-repeat; line-height: 1.65; color: var(--ink); }
 [hidden] { display: none !important; }
 body > .site-shell { min-height: 100vh; display: flex; flex-direction: column; }

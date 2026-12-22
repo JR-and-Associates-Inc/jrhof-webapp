@@ -1,3 +1,5 @@
+import { mediaUrl } from '../lib/media';
+import type { KeepsakeId } from './keepsakes';
 import { findRegistration, formatUsd } from './registrations';
 
 export type EventType = 'golf' | 'induction-banquet';
@@ -82,6 +84,8 @@ export interface EventRecord {
   program?: EventDocument;
   registration?: EventRegistration;
   gallery?: EventGallery;
+  /** Scanned program and scrapbook shown as page-turning books (src/data/keepsakes/). */
+  keepsake?: KeepsakeId;
   sponsors: EventSponsor[];
   photographer?: EventPhotographer;
   inductees: string[];
@@ -364,6 +368,32 @@ export const events: EventRecord[] = [
     documents: [],
     seoTitle: '2024 Hall of Fame Induction Banquet',
     seoDescription: 'Archive record for the 2024 Joe Rossi Umpires Hall of Fame Induction Banquet.',
+  },
+  {
+    id: 'banquet-2010',
+    eventType: 'induction-banquet',
+    year: 2010,
+    slug: '2010-hall-of-fame-dinner',
+    canonicalPath: '/events/induction-banquet/2010-hall-of-fame-dinner/',
+    title: '2010 Hall of Fame Dinner',
+    shortTitle: '2010 Hall of Fame Dinner',
+    subtitle: 'Turn the pages of the dinner program and the scrapbook kept from the evening',
+    status: 'completed',
+    startDate: '2010-05-25',
+    displayDate: 'Tuesday, May 25, 2010',
+    venueName: 'Hyland Hills Golf Course Restaurant',
+    venueAddress: '96th and Sheridan, Westminster, Colorado',
+    location: 'Westminster, Colorado',
+    description: 'Fritz Johnstone, Richard Mauro and Robert Schnabel joined the Hall of Fame at the 2010 dinner of the Colorado High School Baseball Umpires Association.',
+    recap: 'The evening began with a social hour at 6 p.m., followed by dinner at 7 ($18 a person) and Hall of Fame chairman Joe Rossi at 8.',
+    heroImage: mediaUrl('events/induction-banquet/2010-hall-of-fame-dinner/hero.webp'),
+    heroImageAlt: 'Robert Schnabel, Richard Mauro and Wade Johnstone, with Fritz Johnstone’s plaque, at the 2010 Hall of Fame Dinner.',
+    keepsake: 'banquet-2010',
+    sponsors: [],
+    inductees: ['Fritz Johnstone', 'Richard Mauro', 'Robert Schnabel'],
+    documents: [],
+    seoTitle: '2010 Hall of Fame Dinner Program and Scrapbook',
+    seoDescription: 'Page through the program and scrapbook from the May 25, 2010 Hall of Fame Dinner honoring umpires Fritz Johnstone, Richard Mauro and Robert Schnabel.',
   },
 ];
 

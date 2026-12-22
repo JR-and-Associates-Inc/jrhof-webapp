@@ -33,7 +33,7 @@ Never replace an older record when a new year is announced. Never use a bare yea
 - presentation: `title`, `shortTitle`, `subtitle`, `description`, `recap`, `heroImage`
 - lifecycle: `status`, `startDate`, `endDate`, `displayDate`
 - place: `venueName`, `venueAddress`, `venueNote` (for example a coming name change), `venuePostalAddress`, `location`
-- participation and media: `registration`, `gallery`, `flyer`, `program`, `documents`
+- participation and media: `registration`, `gallery`, `keepsake`, `flyer`, `program`, `documents`
 - people and partners: `sponsors`, `photographer`, `inductees`
 - discovery: `seoTitle`, `seoDescription`, and optional `seoDescriptionRegistrationOpen` (the meta description while registration is open)
 
@@ -56,6 +56,10 @@ Event cards everywhere (homepage, `/events/`, program pages, the archive, and "m
 Adding a record with a `startDate` therefore updates those pages without template edits. The homepage's "Hall of Fame Inductees" section shows the most recent `induction_year` in `src/data/inductees.json`.
 
 The 2027 banquet is the one bespoke detail page. `isBanquet2027` in the route switches to `Banquet2027Hero.astro` and a hand-written layout, and `scripts/test-banquet-public-page.mjs` asserts its copy in both the opens-soon and open states. Its venue map (`VenueLocation.astro`) uses Google Maps' keyless share embed, loaded only when the map scrolls into view, with the address and a directions link available without it. Future upcoming events should get a reusable layout rather than another per-year branch.
+
+### Keepsakes
+
+An event with `keepsake` set shows its scanned program and scrapbook as page-turning books, its honorees with their plaques, a name finder and a corrections button, in place of the standard inductee grid and archive note. `EventKeepsake.astro` renders it from `src/data/keepsakes/<event-id>.ts`; scans resolve by source filename through the event's R2 manifest. The books use the MIT-licensed `page-flip` package, bundled only on keepsake pages (license in `public/licenses/`); without JavaScript they are sideways-scrolling strips. To add one, process the scans as an event in `scripts/event-media.mjs`, write its data file, register it in `src/data/keepsakes/index.ts` and in the component's manifest map. Blur private addresses and phone numbers before processing. `scripts/test-event-keepsake.mjs` checks the 2010 page.
 
 The generated sitemap receives the immutable instance routes automatically. Redirects in `public/_redirects` preserve only known older URLs; internal links always use `canonicalPath`.
 
