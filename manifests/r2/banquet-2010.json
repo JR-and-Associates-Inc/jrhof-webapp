@@ -1,0 +1,904 @@
+{
+  "schemaVersion": 3,
+  "event": {
+    "id": "banquet-2010",
+    "eventType": "induction-banquet",
+    "year": 2010,
+    "title": "2010 Hall of Fame Dinner",
+    "slug": "2010-hall-of-fame-dinner"
+  },
+  "bucket": "jrhof-media-public",
+  "prefix": "events/induction-banquet/2010-hall-of-fame-dinner",
+  "contentType": "image/webp",
+  "cacheControl": "public, max-age=31536000, immutable",
+  "metadataPolicy": "Source EXIF, GPS, IPTC, and XMP are stripped from public derivatives. Attribution belongs in event data after confirmation.",
+  "pipeline": {
+    "web": {
+      "longEdge": 2000,
+      "quality": 84,
+      "effort": 5
+    },
+    "thumbnail": {
+      "longEdge": 640,
+      "quality": 78,
+      "effort": 5
+    },
+    "hero": {
+      "longEdge": 2400,
+      "quality": 86,
+      "effort": 5
+    }
+  },
+  "counts": {
+    "images": 25,
+    "gallery": 25,
+    "thumbnails": 25,
+    "hero": 1,
+    "objects": 51
+  },
+  "sourceBytes": 39170180,
+  "generatedBytes": 4250196,
+  "exactDuplicateGroups": [],
+  "hero": {
+    "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/hero.webp",
+    "key": "events/induction-banquet/2010-hall-of-fame-dinner/hero.webp",
+    "bytes": 98062,
+    "sha256": "9367c210fa93e10c43efaffed85ecca3e66e60d1799d849db6742eee96b08e5a",
+    "width": 1600,
+    "height": 1067,
+    "contentType": "image/webp",
+    "cacheControl": "public, max-age=31536000, immutable"
+  },
+  "images": [
+    {
+      "index": 1,
+      "source": {
+        "filename": "00-honorees-with-plaques.png",
+        "bytes": 1601234,
+        "sha256": "8b43abbfd81ff0a25ab88bc852e918924e034488182bce68f84405996ceeb5c7",
+        "width": 1600,
+        "height": 1067
+      },
+      "alt": "2010 Hall of Fame Dinner — photo 1",
+      "caption": "2010 Hall of Fame Dinner · photo 1",
+      "variants": {
+        "web": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-001.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-001.webp",
+          "bytes": 87596,
+          "sha256": "129bc5a1a986e57eb7b107f40421395497092c21bcded3a56284865632ea7d3d",
+          "width": 1600,
+          "height": 1067,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        },
+        "thumbnail": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-001.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-001.webp",
+          "bytes": 17894,
+          "sha256": "1fe813ca6ac164eab425a80026ac4cf0b59e96dd07d3ec7e303e07701337ec79",
+          "width": 640,
+          "height": 427,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        }
+      }
+    },
+    {
+      "index": 2,
+      "source": {
+        "filename": "01-program-1-front.png",
+        "bytes": 2199538,
+        "sha256": "fd187ccd7745e8bb30903a6094d584e28cf9bacb36cd99d52ab8b680e69af44c",
+        "width": 1000,
+        "height": 1550
+      },
+      "alt": "2010 Hall of Fame Dinner — photo 2",
+      "caption": "2010 Hall of Fame Dinner · photo 2",
+      "variants": {
+        "web": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-002.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-002.webp",
+          "bytes": 259944,
+          "sha256": "cb8ef4674632848b1752d73d5a7c885513938572d2ff4a9e3cb1ff67a2aabf55",
+          "width": 1000,
+          "height": 1550,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        },
+        "thumbnail": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-002.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-002.webp",
+          "bytes": 30376,
+          "sha256": "b36003a0462c6e79ebba9b33e4d4226887c5fb0c7511816829a02b295480cc0d",
+          "width": 413,
+          "height": 640,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        }
+      }
+    },
+    {
+      "index": 3,
+      "source": {
+        "filename": "02-program-2-agenda.png",
+        "bytes": 968284,
+        "sha256": "b51075b92e0757d857385cd778de5666448d395aa6e87ff1a6db3bce209d1aee",
+        "width": 1000,
+        "height": 1550
+      },
+      "alt": "2010 Hall of Fame Dinner — photo 3",
+      "caption": "2010 Hall of Fame Dinner · photo 3",
+      "variants": {
+        "web": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-003.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-003.webp",
+          "bytes": 103478,
+          "sha256": "4c3e6e96012364226b19a9675bf0f0ae2ae7fcf294313688451609f31cf9d4fb",
+          "width": 1000,
+          "height": 1550,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        },
+        "thumbnail": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-003.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-003.webp",
+          "bytes": 22498,
+          "sha256": "093870a513b2d3a19fa928e6e3763275cc10e336efe65ab62d1db7be335b1d0f",
+          "width": 413,
+          "height": 640,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        }
+      }
+    },
+    {
+      "index": 4,
+      "source": {
+        "filename": "03-program-3-schnabel.png",
+        "bytes": 1111967,
+        "sha256": "60c9f356b97a215d8f3837c6728c8e4dd9ceb1e556b5c97c17744aa7e25864ce",
+        "width": 1000,
+        "height": 1550
+      },
+      "alt": "2010 Hall of Fame Dinner — photo 4",
+      "caption": "2010 Hall of Fame Dinner · photo 4",
+      "variants": {
+        "web": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-004.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-004.webp",
+          "bytes": 130176,
+          "sha256": "9e41de1816a5225f35e927fd5c60038b2189b7bbf0422d0e7a4fd5b84a95d170",
+          "width": 1000,
+          "height": 1550,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        },
+        "thumbnail": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-004.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-004.webp",
+          "bytes": 28684,
+          "sha256": "b46b42c4667758e972aa87d2069e712bdce3d7e2c7e90dd113d7a7d75a378dc8",
+          "width": 413,
+          "height": 640,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        }
+      }
+    },
+    {
+      "index": 5,
+      "source": {
+        "filename": "04-program-4-mauro.png",
+        "bytes": 1341731,
+        "sha256": "862ea2bd42479e80afe3fc2f9a3ae63cc1f71fd91fb9ee3582badd0f19f22be0",
+        "width": 1000,
+        "height": 1550
+      },
+      "alt": "2010 Hall of Fame Dinner — photo 5",
+      "caption": "2010 Hall of Fame Dinner · photo 5",
+      "variants": {
+        "web": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-005.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-005.webp",
+          "bytes": 175994,
+          "sha256": "0e1bfd62b3cd38c24904ac7c29a2636ee2b3a5403fe813a9a64a2ff00e31735a",
+          "width": 1000,
+          "height": 1550,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        },
+        "thumbnail": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-005.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-005.webp",
+          "bytes": 39804,
+          "sha256": "86d68bbc212f8f20bd8740bcd10455535fa76bd6ee536a1222a423f18ab9f2f2",
+          "width": 413,
+          "height": 640,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        }
+      }
+    },
+    {
+      "index": 6,
+      "source": {
+        "filename": "05-program-5-johnstone.png",
+        "bytes": 1691051,
+        "sha256": "03a73a4af12a672329606fb271df77c66ee3e413b26c4926005e71f13a4702f9",
+        "width": 1000,
+        "height": 1550
+      },
+      "alt": "2010 Hall of Fame Dinner — photo 6",
+      "caption": "2010 Hall of Fame Dinner · photo 6",
+      "variants": {
+        "web": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-006.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-006.webp",
+          "bytes": 215898,
+          "sha256": "8192135903c64fa9c1294dc69af302dae1ce26f2f8955e5ffa9d7cf202bb9bf6",
+          "width": 1000,
+          "height": 1550,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        },
+        "thumbnail": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-006.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-006.webp",
+          "bytes": 42368,
+          "sha256": "70d2807ad36fa6204392a364ecd0f3b4f231517d48db11bd0358307c327d8977",
+          "width": 413,
+          "height": 640,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        }
+      }
+    },
+    {
+      "index": 7,
+      "source": {
+        "filename": "06-program-6-back.png",
+        "bytes": 1591888,
+        "sha256": "b10d2bde19cf4fa676fccf2832bf3ce1d36999be785dd98edaef210d221cf265",
+        "width": 1000,
+        "height": 1550
+      },
+      "alt": "2010 Hall of Fame Dinner — photo 7",
+      "caption": "2010 Hall of Fame Dinner · photo 7",
+      "variants": {
+        "web": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-007.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-007.webp",
+          "bytes": 186402,
+          "sha256": "50ba56b72c77f8979bf067adc414ac05a7755181c40c012f7efb26e13d8fe3f3",
+          "width": 1000,
+          "height": 1550,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        },
+        "thumbnail": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-007.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-007.webp",
+          "bytes": 20472,
+          "sha256": "fbcbd12d1b814f9e5b3fae45ef0d4743fe4d61a0d2258503f6a73bb418704580",
+          "width": 413,
+          "height": 640,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        }
+      }
+    },
+    {
+      "index": 8,
+      "source": {
+        "filename": "07-scrap-00-cover.png",
+        "bytes": 2992009,
+        "sha256": "136d0d2e2503675d3a9d5e9d5720610aa9f3088aaeee0ee221298ea07942b49a",
+        "width": 1160,
+        "height": 1500
+      },
+      "alt": "2010 Hall of Fame Dinner — photo 8",
+      "caption": "2010 Hall of Fame Dinner · photo 8",
+      "variants": {
+        "web": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-008.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-008.webp",
+          "bytes": 258048,
+          "sha256": "5f44caccc50e1da5202b699cbafb2f430ff01f51459e8a54ac3d09218eefffd1",
+          "width": 1160,
+          "height": 1500,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        },
+        "thumbnail": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-008.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-008.webp",
+          "bytes": 26978,
+          "sha256": "d6ca89d9a3bd3441b4aec14d3828f47717206a72246054914524bff7f6d7fe1b",
+          "width": 495,
+          "height": 640,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        }
+      }
+    },
+    {
+      "index": 9,
+      "source": {
+        "filename": "08-scrap-01-letter.png",
+        "bytes": 1354921,
+        "sha256": "e1a9cbbc977fccb8c467cabfad2f65a3ba808cc65415e41df62d103d833c8e60",
+        "width": 1160,
+        "height": 1500
+      },
+      "alt": "2010 Hall of Fame Dinner — photo 9",
+      "caption": "2010 Hall of Fame Dinner · photo 9",
+      "variants": {
+        "web": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-009.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-009.webp",
+          "bytes": 164996,
+          "sha256": "a1891ffe44f2b5b29b035b1d88debd09935f28a855c47de91ef3931b82549b17",
+          "width": 1160,
+          "height": 1500,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        },
+        "thumbnail": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-009.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-009.webp",
+          "bytes": 42756,
+          "sha256": "c9c55f5ebe66f2403d82a6bf670ff96324daf48d86f86d7bceaf8498dfb04448",
+          "width": 495,
+          "height": 640,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        }
+      }
+    },
+    {
+      "index": 10,
+      "source": {
+        "filename": "09-scrap-02-roster.png",
+        "bytes": 1375540,
+        "sha256": "7cbc91faf25657868d8b2088accb5f88476ae1c9da7656941a9304cd8c4e29cd",
+        "width": 1160,
+        "height": 1500
+      },
+      "alt": "2010 Hall of Fame Dinner — photo 10",
+      "caption": "2010 Hall of Fame Dinner · photo 10",
+      "variants": {
+        "web": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-010.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-010.webp",
+          "bytes": 231700,
+          "sha256": "e7ded3f366222c60de4c42b9dd1f185f51e71b25197ce3fae703ba24dfb37bf8",
+          "width": 1160,
+          "height": 1500,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        },
+        "thumbnail": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-010.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-010.webp",
+          "bytes": 56064,
+          "sha256": "ff78c338105dc2630efa83f9e9ef6eb771fe2b77347d896d29d922b87fddb65a",
+          "width": 495,
+          "height": 640,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        }
+      }
+    },
+    {
+      "index": 11,
+      "source": {
+        "filename": "10-scrap-03.png",
+        "bytes": 1764963,
+        "sha256": "6f3331b6a647794eec3850a7e9a73a886a14c5ac705a58a9d79a05fcb5be1706",
+        "width": 1160,
+        "height": 1500
+      },
+      "alt": "2010 Hall of Fame Dinner — photo 11",
+      "caption": "2010 Hall of Fame Dinner · photo 11",
+      "variants": {
+        "web": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-011.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-011.webp",
+          "bytes": 122680,
+          "sha256": "1fa67b6ffe497fa78b2035d63477211c655816478d257f51bdda715168836963",
+          "width": 1160,
+          "height": 1500,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        },
+        "thumbnail": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-011.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-011.webp",
+          "bytes": 29908,
+          "sha256": "72dbbaa64073b809a043051fb7ce7716da66d7d067999dc94c960c71be35f3c6",
+          "width": 495,
+          "height": 640,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        }
+      }
+    },
+    {
+      "index": 12,
+      "source": {
+        "filename": "11-scrap-04.png",
+        "bytes": 1398539,
+        "sha256": "a2542d2345352fdd4847783c7812509a6f5374a320909cfa06496643ccfc4f10",
+        "width": 1160,
+        "height": 1500
+      },
+      "alt": "2010 Hall of Fame Dinner — photo 12",
+      "caption": "2010 Hall of Fame Dinner · photo 12",
+      "variants": {
+        "web": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-012.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-012.webp",
+          "bytes": 89626,
+          "sha256": "f095d1a002ca01d8c75526add7ba74bb4da2e138cfadcb1abacc91683d7c653f",
+          "width": 1160,
+          "height": 1500,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        },
+        "thumbnail": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-012.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-012.webp",
+          "bytes": 24940,
+          "sha256": "6aea40dc1804f5939c5551a410d2a6194e85937204e6e1ff8f27c0430a5961fd",
+          "width": 495,
+          "height": 640,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        }
+      }
+    },
+    {
+      "index": 13,
+      "source": {
+        "filename": "12-scrap-05.png",
+        "bytes": 1995801,
+        "sha256": "bf7a750c1e02294f104c89cdf85a37d4f99b9c678e52704749a3536b8e8c6593",
+        "width": 1160,
+        "height": 1500
+      },
+      "alt": "2010 Hall of Fame Dinner — photo 13",
+      "caption": "2010 Hall of Fame Dinner · photo 13",
+      "variants": {
+        "web": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-013.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-013.webp",
+          "bytes": 135658,
+          "sha256": "521c188aa6f8aa7e19c628b4c35e84f5b08057d380b8cb5d337b4911cb48b4a0",
+          "width": 1160,
+          "height": 1500,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        },
+        "thumbnail": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-013.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-013.webp",
+          "bytes": 36724,
+          "sha256": "0f993f3442405b4797408efcefd70a745b146d6afb76c35a89663893b852f3e6",
+          "width": 495,
+          "height": 640,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        }
+      }
+    },
+    {
+      "index": 14,
+      "source": {
+        "filename": "13-scrap-06.png",
+        "bytes": 1362268,
+        "sha256": "eca4571a54326dbfdd7c62ff2c29e763b99691a2b390282ba3ac32d6976909ee",
+        "width": 1160,
+        "height": 1500
+      },
+      "alt": "2010 Hall of Fame Dinner — photo 14",
+      "caption": "2010 Hall of Fame Dinner · photo 14",
+      "variants": {
+        "web": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-014.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-014.webp",
+          "bytes": 87940,
+          "sha256": "69f43cd6061744975e0f8e4d0203cf2fd89d570fd6d5d85ed52ac3ee2953eab8",
+          "width": 1160,
+          "height": 1500,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        },
+        "thumbnail": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-014.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-014.webp",
+          "bytes": 25608,
+          "sha256": "612e659bdfd24f44fce48432b99d1c69e8cc76183ecb965b162dfd2672730c50",
+          "width": 495,
+          "height": 640,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        }
+      }
+    },
+    {
+      "index": 15,
+      "source": {
+        "filename": "14-scrap-07.png",
+        "bytes": 1513349,
+        "sha256": "dfb8f8518440b71f7844b5e6518f8a859a06955fb22280b047e1829b340bdf3a",
+        "width": 1160,
+        "height": 1500
+      },
+      "alt": "2010 Hall of Fame Dinner — photo 15",
+      "caption": "2010 Hall of Fame Dinner · photo 15",
+      "variants": {
+        "web": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-015.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-015.webp",
+          "bytes": 110052,
+          "sha256": "a6aeaca4847e4449802a7ddcbd5139c2be4b58d63b8bfadd6becd662f5af1f66",
+          "width": 1160,
+          "height": 1500,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        },
+        "thumbnail": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-015.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-015.webp",
+          "bytes": 29306,
+          "sha256": "37cfcf5f7847265894356802196122cd0e513c03fa7583b99b8b69d8d860cdb2",
+          "width": 495,
+          "height": 640,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        }
+      }
+    },
+    {
+      "index": 16,
+      "source": {
+        "filename": "15-scrap-08.png",
+        "bytes": 1961267,
+        "sha256": "37f8681c250713337559ba09c4034ba6596db07a165991953c1177a5d302c679",
+        "width": 1160,
+        "height": 1500
+      },
+      "alt": "2010 Hall of Fame Dinner — photo 16",
+      "caption": "2010 Hall of Fame Dinner · photo 16",
+      "variants": {
+        "web": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-016.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-016.webp",
+          "bytes": 144276,
+          "sha256": "9117fbff26cc9c52eb868f27b86177cc6f68d9599d0357bc9d3be16934078866",
+          "width": 1160,
+          "height": 1500,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        },
+        "thumbnail": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-016.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-016.webp",
+          "bytes": 36840,
+          "sha256": "96d53f47cd533726f518f6577f9c5f27ce99bcef83790a7cc5ea4c1412545aac",
+          "width": 495,
+          "height": 640,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        }
+      }
+    },
+    {
+      "index": 17,
+      "source": {
+        "filename": "16-scrap-09.png",
+        "bytes": 1514967,
+        "sha256": "35c2ca59c197ad310c0ca2f5812d4d6142888664db1456a0d9e93fcca8f5d970",
+        "width": 1160,
+        "height": 1500
+      },
+      "alt": "2010 Hall of Fame Dinner — photo 17",
+      "caption": "2010 Hall of Fame Dinner · photo 17",
+      "variants": {
+        "web": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-017.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-017.webp",
+          "bytes": 95378,
+          "sha256": "803e6d707dbc87a31b03da80678d46776def84637043f62237dab00f78f632db",
+          "width": 1160,
+          "height": 1500,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        },
+        "thumbnail": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-017.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-017.webp",
+          "bytes": 27866,
+          "sha256": "7d0571349ad3c967d66db3b620dfb7e8b8afb3e946acf4add401ad4122d83bbd",
+          "width": 495,
+          "height": 640,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        }
+      }
+    },
+    {
+      "index": 18,
+      "source": {
+        "filename": "17-scrap-10.png",
+        "bytes": 1731823,
+        "sha256": "7a3ed8d23ac37d6715f3176eb7a0ee48157a8d1e390ac395528f5b0248322aca",
+        "width": 1160,
+        "height": 1500
+      },
+      "alt": "2010 Hall of Fame Dinner — photo 18",
+      "caption": "2010 Hall of Fame Dinner · photo 18",
+      "variants": {
+        "web": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-018.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-018.webp",
+          "bytes": 120886,
+          "sha256": "3cae5b0335f26b6d37cedd04e833ab29f3cd141760ca1b5c3669660a1bbebb42",
+          "width": 1160,
+          "height": 1500,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        },
+        "thumbnail": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-018.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-018.webp",
+          "bytes": 31380,
+          "sha256": "929cf0be0bc4fc482c9182823642f9b9ffc90fe73f10ade747849aeba7fc9085",
+          "width": 495,
+          "height": 640,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        }
+      }
+    },
+    {
+      "index": 19,
+      "source": {
+        "filename": "18-scrap-11.png",
+        "bytes": 1783657,
+        "sha256": "3848852347770e0ebc659318239f33004259b4b267a753530f4562f5accdf901",
+        "width": 1160,
+        "height": 1500
+      },
+      "alt": "2010 Hall of Fame Dinner — photo 19",
+      "caption": "2010 Hall of Fame Dinner · photo 19",
+      "variants": {
+        "web": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-019.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-019.webp",
+          "bytes": 114048,
+          "sha256": "24f11ede02fdb10f043f4b4f3738252d5092bd1312b777bccc36c9be73e3f5aa",
+          "width": 1160,
+          "height": 1500,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        },
+        "thumbnail": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-019.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-019.webp",
+          "bytes": 32972,
+          "sha256": "c49caa3d4faeafad03df1384bdb89acaa0caa09299adfe1dc905b2fea4fbc198",
+          "width": 495,
+          "height": 640,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        }
+      }
+    },
+    {
+      "index": 20,
+      "source": {
+        "filename": "19-scrap-12.png",
+        "bytes": 1980258,
+        "sha256": "807e547875e2569ebaa9e8490a2b0783404519fc5c37e7481c01e79f8ac13077",
+        "width": 1160,
+        "height": 1500
+      },
+      "alt": "2010 Hall of Fame Dinner — photo 20",
+      "caption": "2010 Hall of Fame Dinner · photo 20",
+      "variants": {
+        "web": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-020.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-020.webp",
+          "bytes": 137818,
+          "sha256": "4ab14298854b6c872213f614fd8d4ffd261735ac36ef971d3e16047b398888cd",
+          "width": 1160,
+          "height": 1500,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        },
+        "thumbnail": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-020.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-020.webp",
+          "bytes": 36212,
+          "sha256": "f452d5769d84f30aa7edf2f6671b0631f0833454ab6c3731d94bf4ce3a68e726",
+          "width": 495,
+          "height": 640,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        }
+      }
+    },
+    {
+      "index": 21,
+      "source": {
+        "filename": "20-scrap-13.png",
+        "bytes": 1740447,
+        "sha256": "9b4e69d51b1a4b1091dccdbcf4ad78237238b59f725b4ab099ad2bd75c41305c",
+        "width": 1160,
+        "height": 1500
+      },
+      "alt": "2010 Hall of Fame Dinner — photo 21",
+      "caption": "2010 Hall of Fame Dinner · photo 21",
+      "variants": {
+        "web": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-021.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-021.webp",
+          "bytes": 129942,
+          "sha256": "bec2d3739a49ecdb27f9cc5a67fffac958044ca294c16f38aa65b2f4e36b2869",
+          "width": 1160,
+          "height": 1500,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        },
+        "thumbnail": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-021.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-021.webp",
+          "bytes": 34398,
+          "sha256": "57eb39bf79c8aed7a6090851717831a1dc1841eb51bfae9479cca7a8785eea2e",
+          "width": 495,
+          "height": 640,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        }
+      }
+    },
+    {
+      "index": 22,
+      "source": {
+        "filename": "21-scrap-14.png",
+        "bytes": 1897560,
+        "sha256": "b76acd35c79afca11436cc3c740fd6fa027fe8a6daf0ef355f9c36673b0b6f02",
+        "width": 1160,
+        "height": 1500
+      },
+      "alt": "2010 Hall of Fame Dinner — photo 22",
+      "caption": "2010 Hall of Fame Dinner · photo 22",
+      "variants": {
+        "web": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-022.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-022.webp",
+          "bytes": 130658,
+          "sha256": "eef2062379473e5c9885e87cbca534f7faefe78e8a510f1bb2374561b149bcaa",
+          "width": 1160,
+          "height": 1500,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        },
+        "thumbnail": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-022.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-022.webp",
+          "bytes": 34830,
+          "sha256": "0d01ff520cb1a79fc879fa13b5f0c7cec921ecd3491ad4283d301b83d9325f01",
+          "width": 495,
+          "height": 640,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        }
+      }
+    },
+    {
+      "index": 23,
+      "source": {
+        "filename": "22-inductee-johnstone.png",
+        "bytes": 896465,
+        "sha256": "674f9c60235e1e54e022297053704a85ec6279eeb7f0e05d7354f80b9ec2283d",
+        "width": 720,
+        "height": 720
+      },
+      "alt": "2010 Hall of Fame Dinner — photo 23",
+      "caption": "2010 Hall of Fame Dinner · photo 23",
+      "variants": {
+        "web": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-023.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-023.webp",
+          "bytes": 51276,
+          "sha256": "58f7e1de194d23ddc393eac5480643332f01d1176a97266b15f6a2a2ba4c32e3",
+          "width": 720,
+          "height": 720,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        },
+        "thumbnail": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-023.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-023.webp",
+          "bytes": 37896,
+          "sha256": "955b99269c52afb104db00457685da7d2c19062e838412b056b5bea04139a384",
+          "width": 640,
+          "height": 640,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        }
+      }
+    },
+    {
+      "index": 24,
+      "source": {
+        "filename": "23-inductee-mauro.png",
+        "bytes": 726952,
+        "sha256": "e89c68dce6ebd3baf256d21663ba30ff8f84a03000da052c6d315312474a72ea",
+        "width": 720,
+        "height": 720
+      },
+      "alt": "2010 Hall of Fame Dinner — photo 24",
+      "caption": "2010 Hall of Fame Dinner · photo 24",
+      "variants": {
+        "web": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-024.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-024.webp",
+          "bytes": 38152,
+          "sha256": "f72d88d9a946f0a9d0e229ee302c92fdd2b32c347ccb2a1f9174946b93bb1438",
+          "width": 720,
+          "height": 720,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        },
+        "thumbnail": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-024.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-024.webp",
+          "bytes": 26894,
+          "sha256": "0ad1bdf93f27bf32f0d9bb143fea27ee40d8619846876ea3ea0c308ac51f2197",
+          "width": 640,
+          "height": 640,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        }
+      }
+    },
+    {
+      "index": 25,
+      "source": {
+        "filename": "24-inductee-schnabel.png",
+        "bytes": 673701,
+        "sha256": "4816433ffa522ce21db8b1e4ab965ba910b641f8b8d9bbb5c595aa0b3cadb49d",
+        "width": 720,
+        "height": 720
+      },
+      "alt": "2010 Hall of Fame Dinner — photo 25",
+      "caption": "2010 Hall of Fame Dinner · photo 25",
+      "variants": {
+        "web": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-025.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/gallery/2010-hall-of-fame-dinner-025.webp",
+          "bytes": 32310,
+          "sha256": "eeff4767e9d241e85d071110a89e5acd4111d8e776d83158f2d8fbb876158aea",
+          "width": 720,
+          "height": 720,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        },
+        "thumbnail": {
+          "localPath": ".local-media/generated/events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-025.webp",
+          "key": "events/induction-banquet/2010-hall-of-fame-dinner/thumbs/2010-hall-of-fame-dinner-025.webp",
+          "bytes": 23534,
+          "sha256": "d3be38540592e0f4148a1aa7f01ecf1f71455fdfa0418cfa771965d2753ac535",
+          "width": 640,
+          "height": 640,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        }
+      }
+    }
+  ]
+}

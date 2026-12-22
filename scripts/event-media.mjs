@@ -30,6 +30,18 @@ const eventConfigs = {
     expectedImages: 139,
     galleryDirectory: 'gallery',
   },
+  // Lead photo, program pages, scrapbook pages and plaque photos for the keepsake
+  // page. src/data/keepsakes/banquet-2010.ts looks each image up by source filename.
+  'banquet-2010': {
+    id: 'banquet-2010',
+    year: 2010,
+    eventType: 'induction-banquet',
+    title: '2010 Hall of Fame Dinner',
+    slug: '2010-hall-of-fame-dinner',
+    sourceDirectory: 'media-sources/banquet-2010',
+    expectedImages: 25,
+    galleryDirectory: 'gallery',
+  },
 };
 
 const derivativeConfig = {

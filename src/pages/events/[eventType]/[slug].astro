@@ -2,6 +2,7 @@
 import BaseLayout from '../../../components/BaseLayout.astro';
 import Banquet2027Hero from '../../../components/Banquet2027Hero.astro';
 import EventArchiveNav from '../../../components/EventArchiveNav.astro';
+import EventKeepsake from '../../../components/EventKeepsake.astro';
 import EventGallerySection from '../../../components/EventGallerySection.astro';
 import EventPhotoCard from '../../../components/EventPhotoCard.astro';
 import EventsClosing from '../../../components/EventsClosing.astro';
@@ -260,13 +261,17 @@ const galleryHeading = event.eventType === 'golf'
               <div class="button-row">
                 {event.registration?.status === 'open' && event.registration.url && <a class="button" href={event.registration.url} {...registrationLinkAttrs(event.registration.url)} {...trackingAttrs(registerClickEvent(event), { event_name: event.title, destination_url: event.registration.url })}>Register</a>}
                 {galleryImages.length > 0 && <a class="button" href="#gallery">View the photographs</a>}
+                {event.keepsake && <a class="button" href="#program">Open the program</a>}
+                {event.keepsake && <a class="button" href="#scrapbook">Page through the scrapbook</a>}
                 <a class="button button-secondary" href={eventTypePath}>Explore the {event.eventType === 'golf' ? 'golf' : 'banquet'} program</a>
               </div>
             </div>
           </section>
         )}
 
-        {!isBanquet2027 && eventInductees.length > 0 && (
+        {event.keepsake && <EventKeepsake id={event.keepsake} year={event.year} eventTitle={event.shortTitle} />}
+
+        {!isBanquet2027 && !event.keepsake && eventInductees.length > 0 && (
           <section aria-labelledby="inductees-heading">
             <header class="events-heading">
               <p class="kicker">Class of {event.year}</p>
@@ -298,7 +303,7 @@ const galleryHeading = event.eventType === 'golf'
           </div>
         )}
 
-        {!isBanquet2027 && !galleryImages.length && event.gallery?.status !== 'published' && (
+        {!isBanquet2027 && !event.keepsake && !galleryImages.length && event.gallery?.status !== 'published' && (
           <section class="archive-note" aria-labelledby="archive-note-heading">
             <p class="kicker">Historical record</p>
             <h2 id="archive-note-heading">Archive materials</h2>

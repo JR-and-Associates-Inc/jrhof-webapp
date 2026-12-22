@@ -19,6 +19,8 @@ const upcoming = event.status === 'scheduled' || event.status === 'registration-
 const typeLabel = event.eventType === 'golf' ? 'Golf tournament' : 'Induction banquet';
 const action = event.gallery?.status === 'published'
   ? `${event.gallery.count} photographs →`
+  : event.keepsake
+    ? 'Open the program and scrapbook →'
   : upcoming
     ? event.registration?.status === 'open' ? 'Register and event details →' : 'Event details →'
     : 'View the event record →';
