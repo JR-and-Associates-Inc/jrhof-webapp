@@ -207,6 +207,14 @@ for (const previewHost of ['https://jrhof-webapp.jr-and-associates-inc.workers.d
   }
 }
 
+// _headers rules also apply to 404 responses, so a long /_astro/ lifetime would
+// make browsers keep a "not found" they received while a deploy rolled out.
+{
+  const assetCache = headers.match(/^\/_astro\/\*\n\s+Cache-Control: (.+)$/m)?.[1] ?? '';
+  const maxAge = Number(assetCache.match(/max-age=(\d+)/)?.[1] ?? Infinity);
+  check(maxAge <= 3600 && !assetCache.includes('immutable'), `/_astro/* must be cached for an hour or less and never immutable; found "${assetCache}".`);
+}
+
 const robots = fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8');
 check(robots.includes('Sitemap: https://jrhof.org/sitemap-index.xml'), 'robots.txt sitemap is incorrect.');
 check(fs.existsSync(path.join(dist, 'sitemap-index.xml')), 'Sitemap index is missing.');

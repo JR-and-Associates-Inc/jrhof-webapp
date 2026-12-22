@@ -66,7 +66,7 @@ Settings last confirmed by a manual dashboard review on 2026-07-08 (re-check the
 | HSTS | `max-age=31536000; includeSubDomains; preload`, which commits every subdomain (including `media`) to HTTPS. |
 | CSP | Enforced in `public/_headers`: `object-src 'none'`, `frame-ancestors 'none'`, `base-uri 'self'`, `upgrade-insecure-requests`. `script-src 'unsafe-inline'` is an accepted trade-off for GTM and inline Astro scripts. Extend it only for an approved integration. Only the banquet register path adds `https://www.zeffy.com` to `script-src`/`frame-src` and allows `payment` for it, by detaching and resetting both headers for that one path. |
 | Other headers | `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and a restrictive `Permissions-Policy`. |
-| Caching | `/_astro/*` is immutable for one year because the filenames are content-hashed. Other paths revalidate, so new deploys show up immediately. |
+| Caching | `/_astro/*` is reused for five minutes, then revalidated with its ETag. Don't lengthen it or add `immutable`: `_headers` rules also apply to 404 responses, so a visitor who hits a missing file while a deploy rolls out would keep the error (this happened on December 22, 2026). Other paths revalidate on every use, so new deploys show up immediately. |
 | Analytics loaders | `GTM-WGDF4SBN` is the only Google loader; Zaraz loads no Google tags. See [ANALYTICS.md](ANALYTICS.md). |
 | Previews | Public data only and non-indexable. Put Cloudflare Access in front of a preview before it holds personal data, secrets, admin routes, or write-capable bindings. |
 
@@ -119,7 +119,7 @@ A Worker rollback restores code, assets, and configuration only. It does not rol
 | Symptom | First checks |
 |---|---|
 | Header or CSP change not live | Confirm `dist/_headers` was rebuilt from `public/_headers` and the deploy came from the reviewed commit. |
-| Asset not caching | Only `/_astro/` paths are immutable; the rest revalidate by design. |
+| Asset not caching | `/_astro/` paths are reused for five minutes; the rest revalidate by design. |
 | Media 404 or wrong image | Check the key via `src/lib/media.ts` and that the object exists at `media.jrhof.org`. `r2.dev` is disabled by design. |
 | Duplicate analytics | Only `GTM-WGDF4SBN` should load. Check that Zaraz has no Google tools and no hard-coded tags were added. |
 | Wrong page after a URL change | Check `public/_redirects`. Domain routing is account-side. |
