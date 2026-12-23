@@ -26,7 +26,7 @@
     "pendingRecords": 31,
     "objectsPlanned": 245
   },
-  "generatedBytes": 14140220,
+  "generatedBytes": 14260956,
   "placeholder": {
     "sourceUrl": "/images/inductees/missing_inductee.webp",
     "localPath": ".local-media/inductees/placeholders/v1/missing-inductee.webp",
@@ -1289,32 +1289,32 @@
       "displayName": "Ed Underwood",
       "inductionYear": 1997,
       "portraitStatus": "verified_candidate",
-      "livePortraitUrl": "https://media.jrhof.org/inductees/portraits/v1/ed_underwood/profile.webp",
-      "revision": 2,
+      "livePortraitUrl": "https://media.jrhof.org/inductees/portraits/v1/ed_underwood/r3/profile.webp",
+      "revision": 3,
       "source": {
-        "path": "content/Photos/Ed_Underwood_2026-12.jpg",
-        "sha256": "35ae13ae098a1fa4d3647012cc7d4724dcb18e7b592369234781e58c17a2ed75"
+        "path": "content/Photos/Ed_Underwood_2026-12-22.png",
+        "sha256": "83cd576aba5001e4038fd969945aa919c6eba239092b76f9de728d0a0fdf0d96"
       },
       "variants": {
         "profile": {
-          "localPath": ".local-media/inductees/portraits/v1/ed_underwood/r2/profile.webp",
-          "key": "inductees/portraits/v1/ed_underwood/r2/profile.webp",
-          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/ed_underwood/r2/profile.webp",
-          "width": 249,
-          "height": 332,
-          "bytes": 15980,
-          "sha256": "4f19aed9c5d15673f71cef642739c70282e30260534bf4f2f53f6ca49c82bb3b",
+          "localPath": ".local-media/inductees/portraits/v1/ed_underwood/r3/profile.webp",
+          "key": "inductees/portraits/v1/ed_underwood/r3/profile.webp",
+          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/ed_underwood/r3/profile.webp",
+          "width": 960,
+          "height": 1280,
+          "bytes": 120104,
+          "sha256": "75b7e2033ef8a0ad32f3475fb38a7dce0c9760577d600ee47197ac8f113bc542",
           "contentType": "image/webp",
           "cacheControl": "public, max-age=31536000, immutable"
         },
         "card": {
-          "localPath": ".local-media/inductees/portraits/v1/ed_underwood/r2/card.webp",
-          "key": "inductees/portraits/v1/ed_underwood/r2/card.webp",
-          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/ed_underwood/r2/card.webp",
-          "width": 249,
-          "height": 332,
-          "bytes": 11932,
-          "sha256": "17fba30d6109c9fb237267d1ae9f11caf8bfc741711dc441375e1fdad4bd623f",
+          "localPath": ".local-media/inductees/portraits/v1/ed_underwood/r3/card.webp",
+          "key": "inductees/portraits/v1/ed_underwood/r3/card.webp",
+          "publicUrl": "https://media.jrhof.org/inductees/portraits/v1/ed_underwood/r3/card.webp",
+          "width": 400,
+          "height": 533,
+          "bytes": 28544,
+          "sha256": "9cda01637c46947fb3e1a58b4ac6520b47b77e93894c74cbbdf95056bfed91ec",
           "contentType": "image/webp",
           "cacheControl": "public, max-age=31536000, immutable"
         }
