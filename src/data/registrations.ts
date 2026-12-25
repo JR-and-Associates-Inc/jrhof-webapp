@@ -22,7 +22,7 @@ export interface RegistrationConfig {
   displayDate: string;
   seatLabel: string;
   seatPriceCents: number;
-  /** Exclusive end instant: December 14 at midnight includes all of December 13. */
+  /** Optional. Exclusive end instant: midnight on the 14th includes all of the 13th. Remove it once it ends. */
   earlyBird?: { seatPriceCents: number; endsAt: string; endsDisplay: string };
   /** False until the board approves the price; until then public pages do not state it. */
   priceApproved: boolean;
@@ -47,9 +47,8 @@ export const registrations: RegistrationConfig[] = [
     registerPath: '/events/induction-banquet/2027-hall-of-fame-induction-banquet/register/',
     displayDate: 'Saturday, February 6, 2027 · noon–4 p.m.',
     seatLabel: 'Banquet seat',
-    // $50 is the proposed price for review; not yet approved by the board.
+    // The $43 early bird ended December 13, 2026; every seat is now the regular price.
     seatPriceCents: 5000,
-    earlyBird: { seatPriceCents: 4300, endsAt: '2026-12-14T00:00:00-07:00', endsDisplay: 'December 13, 2026' },
     priceApproved: true,
     capacity: 300,
     maxSeatsPerOrder: 24,
@@ -70,7 +69,7 @@ export const registrations: RegistrationConfig[] = [
     donation: { enabled: true, maxCents: 500000 },
     // Registration opened on Saturday, October 24, 2026 (board approval; Mountain
     // Daylight Time), through the end of Friday, January 29, 2027. The Event schema's
-    // offers use opensAt as the early-bird validFrom.
+    // offer uses opensAt as its validFrom.
     opensAt: '2026-10-24T00:00:00-06:00',
     closesAt: '2027-01-30T00:00:00-07:00',
     // Public wording until the board announces the date; opensAt still decides
